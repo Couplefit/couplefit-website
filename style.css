@@ -4204,3 +4204,19 @@ html:not(.cf-founding-closed) #main .cf-closed-only { display: none !important; 
 #features .fw-ex.is-done strong { color: #56698A; }
 #features .fw-ex:has(.fw-log.is-on) strong { color: #56698A; }
 @media (prefers-reduced-motion: reduce) { #features .fw-bar i { transition: none; } }
+
+/* Features-telefoon 1: gelijkgetrokken met de koppelpagina in de app (28 nov) */
+#features .fp-top small { color: #8A7468; letter-spacing: .06em; }
+#features .fp-person .fp-av--m { background: #EFE9DF; color: #5B1E2D; }
+#features .fp-person strong { font-weight: 500; }
+#features .fp-ring__val--r { stroke: var(--fp-burg); }
+#features .fp-ring text { font-size: 13px; fill: var(--fp-burg); }
+#features .fp-label { color: #8A7468; opacity: 1; }
+#features .fp-day { gap: 3px; }
+#features .fp-day span { aspect-ratio: 4 / 3; border-radius: 6px; background: #F1ECE4; box-shadow: none; }
+#features .fp-day--m span:nth-of-type(1) { background: var(--fp-burg); }
+#features .fp-day--r span:nth-of-type(2) { background: var(--fp-powder); }
+#features .fp-day--t span { background: var(--fp-green); }
+#features .fp-day--rest span { background: #F1ECE4; box-shadow: none; }
+#features .fp-day.is-today span { box-shadow: none; }
+#features .fp-day.is-today i { color: var(--fp-burg); font-weight: 700; }
