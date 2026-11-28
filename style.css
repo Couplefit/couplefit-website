@@ -4051,3 +4051,156 @@ html.cf-founding-closed #main .cf-founding-only { display: none !important; }
 
 /* Alleen tonen als founding vol is (bijv. de FAQ over de 7-daagse proefperiode) */
 html:not(.cf-founding-closed) #main .cf-closed-only { display: none !important; }
+
+
+/* ===== Features-telefoon 3: voeding (nagebouwd uit de app) ===== */
+#features .fn-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; padding: 0 2px; }
+#features .fn-top small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: .1em; color: #8A7468; white-space: nowrap; }
+#features .fn-top h3 { margin: 2px 0 0; font: 700 21px/1.1 "Plus Jakarta Sans", -apple-system, sans-serif; letter-spacing: -0.02em; color: var(--fp-ink); text-align: left; }
+#features .fn-day { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 600; color: var(--fp-ink); box-shadow: 0 2px 10px -6px rgba(30,42,68,.25); }
+#features .fn-day i { font-style: normal; font-size: 14px; line-height: 1; color: var(--fp-ink); }
+
+#features .fn-card { border-radius: 20px; padding: 13px 12px 12px; color: var(--fp-ivory); background: linear-gradient(150deg, #74303C 0%, #5B1E2D 55%, #4C1825 100%); box-shadow: 0 14px 26px -16px rgba(91,30,45,.7); }
+#features .fn-card__row { display: flex; align-items: center; gap: 10px; }
+#features .fn-ring { position: relative; width: 92px; height: 92px; flex: none; border-radius: 50%; }
+#features .fn-ring svg { width: 100%; height: 100%; display: block; }
+#features .fn-ring circle { fill: none; stroke-width: 7; }
+#features .fn-ring__track { stroke: rgba(243,239,230,.14); }
+#features .fn-ring__val { stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: 50px 50px; transition: stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) .2s; }
+#features .fn-ring__val--m { stroke: #F3EFE6; }
+#features .fn-ring__val--r { stroke: #B7C6D6; transition-delay: .35s; }
+#features .fp-screen.is-in .fn-ring__val { stroke-dashoffset: calc(100 - var(--p)); }
+#features .fn-ring__txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#features .fn-ring__txt b { font: 700 20px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: -0.02em; }
+#features .fn-ring__txt span { font-size: 9px; opacity: .75; margin-top: 3px; }
+#features .fn-people { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#features .fn-person { display: flex; align-items: center; gap: 7px; border-radius: 10px; }
+#features .fn-person > div { flex: 1; min-width: 0; }
+#features .fn-person strong { display: block; font-size: 11.5px; font-weight: 600; }
+#features .fn-person small { display: block; font-size: 9px; opacity: .7; }
+#features .fn-person > b { font: 700 15px "Plus Jakarta Sans", sans-serif; }
+#features .fn-av { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 10.5px "Plus Jakarta Sans", sans-serif; flex: none; }
+#features .fn-av--m { background: #F3EFE6; color: #5B1E2D; }
+#features .fn-av--r { background: #B7C6D6; color: #1E2A44; }
+#features .fn-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+#features .fn-macros > div { background: rgba(243,239,230,.1); border-radius: 10px; padding: 6px 8px; }
+#features .fn-macros span { display: block; font-size: 8.5px; opacity: .75; }
+#features .fn-macros b { font: 700 13px "Plus Jakarta Sans", sans-serif; }
+#features .fn-macros em { font-style: normal; font-size: 8.5px; opacity: .75; margin-left: 2px; }
+
+#features .fn-meal { position: relative; background: #fff; border-radius: 16px; padding: 9px 10px 9px 14px; overflow: hidden; box-shadow: 0 1px 0 rgba(30,42,68,.03), 0 4px 12px -8px rgba(30,42,68,.14); }
+#features .fn-meal::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5px; background: #D9E1EA; }
+#features .fn-meal--full::before { background: #5B1E2D; }
+#features .fn-meal__head { display: flex; align-items: center; gap: 6px; }
+#features .fn-meal__head strong { flex: 1; font: 600 12.5px "Plus Jakarta Sans", sans-serif; color: var(--fp-ink); }
+#features .fn-meal__head > span { font-size: 10px; font-weight: 600; color: #8A7468; margin-right: 2px; }
+#features .fn-meal__head .fn-av { width: 18px; height: 18px; font-size: 8.5px; }
+#features .fn-meal__head .fn-av + .fn-av { margin-left: -9px; box-shadow: 0 0 0 1.5px #fff; }
+#features .fn-meal__head .fn-av--m { background: #5B1E2D; color: #F3EFE6; }
+#features .fn-add { width: 22px; height: 22px; border-radius: 50%; border: 0; padding: 0; background: #F1ECE4; color: #5B1E2D; font: 400 16px/22px -apple-system, sans-serif; cursor: pointer; flex: none; margin-left: 2px; }
+#features .fn-item { display: flex; align-items: center; gap: 9px; margin-top: 9px; }
+#features .fn-item > div { flex: 1; min-width: 0; }
+#features .fn-item strong { display: block; font-size: 11px; font-weight: 600; color: var(--fp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#features .fn-item small { display: block; font-size: 8.5px; color: #8A7468; margin-top: 1px; white-space: nowrap; }
+#features .fn-item > b { font: 600 12px "Plus Jakarta Sans", sans-serif; color: var(--fp-ink); text-align: right; line-height: 1.05; }
+#features .fn-item > b em { display: block; font-style: normal; font-size: 8px; font-weight: 500; color: #8A7468; }
+#features .fn-thumb { position: relative; width: 32px; height: 32px; border-radius: 9px; background: #F1ECE4; color: #5B1E2D; display: grid; place-items: center; font: 700 15px "Plus Jakarta Sans", sans-serif; flex: none; }
+#features .fn-who { position: absolute; right: -3px; bottom: -3px; width: 13px; height: 13px; border-radius: 50%; font: 700 7px/13px "Plus Jakarta Sans", sans-serif; font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px #fff; }
+#features .fn-who--m { background: #5B1E2D; color: #F3EFE6; }
+#features .fn-who--r { background: #B7C6D6; color: #1E2A44; }
+
+/* ===== Features-telefoon 4: badges (nagebouwd uit de app) ===== */
+#features .fb-top { display: grid; grid-template-columns: 24px 1fr 24px; align-items: center; padding: 0 2px; }
+#features .fb-back { font-size: 22px; line-height: 1; color: var(--fp-ink); }
+#features .fb-top h3 { margin: 0; text-align: center; font: 600 17px "Plus Jakarta Sans", -apple-system, sans-serif; letter-spacing: -0.01em; color: var(--fp-ink); }
+#features .fb-next { background: #1E2A44; color: #fff; border-radius: 20px; padding: 13px 14px 8px; }
+#features .fb-label { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+#features .fb-next__main { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; border-radius: 12px; }
+#features .fb-next__main strong { display: block; font: 700 16px "Plus Jakarta Sans", sans-serif; }
+#features .fb-next__main small { display: block; font-size: 10.5px; color: rgba(255,255,255,.75); margin-top: 1px; }
+#features .fb-next__main b { display: block; font-size: 10.5px; font-weight: 600; color: #D4A24C; margin-top: 1px; }
+#features .fb-heart { display: block; flex: none; }
+#features .fb-heart--lg { width: 70px; height: 70px; }
+#features .fb-heart--sm { width: 26px; height: 26px; }
+#features .fb-heart path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#features .fb-heart__track { stroke: #4A566E; stroke-width: 4.5; fill: #2A3550 !important; }
+#features .fb-heart__val { stroke: #D4A24C; stroke-width: 4.5; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) .3s; }
+#features .fp-screen.is-in .fb-heart__val { stroke-dashoffset: calc(100 - var(--p)); }
+#features .fb-heart__in { stroke: #fff; stroke-width: 1.8; }
+#features .fb-close { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+#features .fb-close strong { flex: 1; font-size: 11.5px; font-weight: 500; }
+#features .fb-close span { font-size: 10.5px; color: rgba(255,255,255,.8); }
+
+#features .fb-feed { display: flex; align-items: center; gap: 8px; background: #EFE9DF; border-radius: 16px; padding: 8px 10px; }
+#features .fb-feed__av { width: 26px; height: 26px; border-radius: 50%; background: #5B1E2D; color: #F3EFE6; display: grid; place-items: center; font: 700 11px "Plus Jakarta Sans", sans-serif; flex: none; }
+#features .fb-feed p { flex: 1; margin: 0; font-size: 10.5px; line-height: 1.3; color: var(--fp-ink); }
+#features .fb-cheer { border: 0; background: none; padding: 2px; cursor: pointer; border-radius: 50%; }
+#features .fb-cheer svg, #features .fb-flame svg { width: 15px; height: 15px; display: block; fill: #9AA3B2; transition: fill .25s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+#features .fb-cheer.is-on svg { fill: #C2384F; transform: scale(1.2); }
+#features .fb-mini svg { width: 26px; height: 28px; display: block; }
+#features .fb-mini .fb-bg { fill: #FBF8F2; stroke: #C9963F; stroke-width: 3; }
+#features .fb-mini .fb-ico { fill: none; stroke: #3A4560; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+#features .fb-sec { padding: 2px 2px 0; }
+#features .fb-sec__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+#features .fb-sec__head strong { font: 700 13.5px "Plus Jakarta Sans", sans-serif; color: var(--fp-ink); }
+#features .fb-sec__head span { font-size: 10.5px; color: var(--fp-label); }
+#features .fb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
+#features .fb-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; border-radius: 10px; padding: 2px 0; }
+#features .fb-shape { position: relative; display: block; width: 44px; height: 48px; }
+#features .fb-shape svg { width: 100%; height: 100%; display: block; }
+#features .fb-bg { fill: #DFE6EE; stroke: #C9D3DF; stroke-width: 2; stroke-linejoin: round; }
+#features .fb-ico { fill: none; stroke: #8A9BB3; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#features .fb-ico .fb-fill { fill: currentColor; stroke: none; }
+#features .fb-badge:not(.is-earned) .fb-ico .fb-fill { fill: #8A9BB3; }
+#features .fb-badge.is-earned .fb-bg { fill: #FBF8F2; stroke: #C9963F; stroke-width: 3; }
+#features .fb-badge.is-earned .fb-ico { stroke: #3A4560; }
+#features .fb-badge.is-earned .fb-ico .fb-fill { fill: #3A4560; }
+#features .fb-lock { position: absolute; right: 1px; top: 1px; width: 12px; height: 12px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(30,42,68,.2); }
+#features .fb-lock svg { width: 8px; height: 8px; fill: none; stroke: #8A9BB3; stroke-width: 1.3; }
+#features .fb-goal { min-width: 34px; padding: 1px 8px; border-radius: 999px; background: #fff; border: 1px solid #D5DCE5; font-size: 9px; font-weight: 600; color: var(--fp-ink); }
+#features .fb-badge em { font-style: normal; font-size: 9px; line-height: 1.2; color: var(--fp-ink); }
+@media (prefers-reduced-motion: reduce) {
+  #features .fn-ring__val, #features .fb-heart__val { transition: none; }
+}
+
+/* ===== Features-telefoon 2: workout (nagebouwd uit de app, couple-weergave) ===== */
+#features .fw-top { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }
+#features .fw-top small { font-size: 9.5px; font-weight: 600; letter-spacing: .08em; color: #8A7468; }
+#features .fw-plan { background: #B7C6D6; color: #5B1E2D; border-radius: 999px; padding: 4px 10px; font-size: 10px; font-weight: 700; }
+#features .fw-head { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; margin-top: -4px; }
+#features .fw-head h3 { margin: 0; font: 500 21px/1.1 "Plus Jakarta Sans", -apple-system, sans-serif; letter-spacing: -0.02em; color: var(--fp-ink); text-align: left; }
+#features .fw-mode { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #8A7468; border-radius: 999px; }
+#features .fw-switch { position: relative; width: 34px; height: 20px; border-radius: 999px; background: #1E2A44; }
+#features .fw-switch::after { content: ""; position: absolute; top: 2px; left: 16px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+#features .fw-day { justify-content: space-between; margin-top: -2px; }
+
+#features .fw-card { background: #5B1E2D; color: #F3EFE6; border-radius: 18px; padding: 12px 13px 11px; box-shadow: 0 14px 26px -16px rgba(91,30,45,.7); }
+#features .fw-swap { text-align: right; font-size: 9.5px; opacity: .85; }
+#features .fw-card > strong { display: block; font: 500 18px "Plus Jakarta Sans", sans-serif; margin: 8px 0 8px; }
+#features .fw-prog, #features .fw-partner { display: flex; align-items: center; gap: 8px; font-size: 9.5px; }
+#features .fw-partner { margin-top: 7px; opacity: .85; border-radius: 6px; }
+#features .fw-bar { flex: 1; height: 4px; border-radius: 4px; background: rgba(243,239,230,.18); overflow: hidden; }
+#features .fw-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: #F3EFE6; transition: width 1.2s cubic-bezier(.22,1,.36,1) .3s; }
+#features .fw-bar--r i { background: #B7C6D6; }
+#features .fp-screen.is-in .fw-prog .fw-bar i { width: 33.3%; }
+#features .fp-screen.is-in .fw-bar--r i { width: 66.6%; }
+#features .fp-screen:has(.fw-log.is-on) .fw-prog .fw-bar i { width: 50%; }
+#features .fw-count b { font-weight: 400; }
+#features .fw-c2, #features .fp-screen:has(.fw-log.is-on) .fw-c1 { display: none; }
+#features .fp-screen:has(.fw-log.is-on) .fw-c2 { display: inline; }
+
+#features .fw-ex { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 9px 10px 9px 11px; box-shadow: 0 1px 0 rgba(30,42,68,.03), 0 4px 12px -8px rgba(30,42,68,.14); }
+#features .fw-ex > div { flex: 1; min-width: 0; }
+#features .fw-ex strong { display: block; font-size: 11.5px; font-weight: 600; color: var(--fp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#features .fw-target { display: block; font-size: 10px; color: var(--fp-ink); margin-top: 2px; }
+#features .fw-target i { font-style: normal; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8A7468; margin-right: 2px; }
+#features .fw-ex small { display: inline-block; font-size: 8.5px; color: #8A7468; margin-top: 2px; border-radius: 4px; }
+#features .fw-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 24px; padding: 0 9px; border-radius: 999px; border: 1.2px solid #5B1E2D; color: #5B1E2D; background: #fff; font: 600 10px -apple-system, sans-serif; cursor: default; }
+#features .fw-btn--next { background: #5B1E2D; color: #F3EFE6; cursor: pointer; transition: background .3s ease, border-color .3s ease, color .3s ease; }
+#features .fw-btn--done, #features .fw-log.is-on { background: #EAF0EA; border-color: #EAF0EA; color: #567A5C; }
+#features .fw-log__b, #features .fw-log.is-on .fw-log__a { display: none; }
+#features .fw-log.is-on .fw-log__b { display: inline; }
+#features .fw-ex.is-done strong { color: #56698A; }
+#features .fw-ex:has(.fw-log.is-on) strong { color: #56698A; }
+@media (prefers-reduced-motion: reduce) { #features .fw-bar i { transition: none; } }
