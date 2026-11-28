@@ -4220,3 +4220,38 @@ html:not(.cf-founding-closed) #main .cf-closed-only { display: none !important; 
 #features .fp-day--rest span { background: #F1ECE4; box-shadow: none; }
 #features .fp-day.is-today span { box-shadow: none; }
 #features .fp-day.is-today i { color: var(--fp-burg); font-weight: 700; }
+
+/* Features-telefoon 2: logscherm zoals in de app (schuift onderaan omhoog) */
+#features .fp-sheet { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+#features .fp-sheet::before { content: ""; position: absolute; inset: 0; background: rgba(30,42,68,.32); opacity: 0; transition: opacity .35s ease; }
+#features .fp-sheet__panel { position: absolute; left: 0; right: 0; bottom: 0; height: 86%; background: #F2EEE7; border-radius: 22px 22px 0 0; padding: 8px 12px 14px; display: flex; flex-direction: column; gap: 7px; transform: translateY(102%); transition: transform .45s cubic-bezier(.2,.8,.2,1); box-shadow: 0 -10px 30px -12px rgba(30,42,68,.35); }
+#features .fp-sheet.is-open { pointer-events: auto; }
+#features .fp-sheet.is-open::before { opacity: 1; }
+#features .fp-sheet.is-open .fp-sheet__panel { transform: none; }
+#features .fp-sheet__grip { align-self: center; width: 34px; height: 4px; border-radius: 4px; background: #D8D0C4; }
+#features .fw-sh__head { display: flex; justify-content: space-between; align-items: flex-start; }
+#features .fw-sh__head strong { display: block; font: 600 15px "Plus Jakarta Sans", sans-serif; color: var(--fp-ink); }
+#features .fw-sh__head small { display: block; font-size: 9.5px; color: #8A7468; margin-top: 1px; }
+#features .fw-sh__x { border: 0; background: none; font-size: 20px; line-height: 1; color: var(--fp-ink); cursor: pointer; padding: 0 2px; }
+#features .fw-sh__img { height: 62px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
+#features .fw-sh__img svg { width: 40px; height: 40px; fill: none; stroke: #8A9BB3; stroke-width: 2.4; stroke-linecap: round; }
+#features .fw-sh__hint { margin: 0; text-align: center; font-size: 9px; color: #8A7468; }
+#features .fw-sh__box { background: #fff; border-radius: 12px; padding: 7px 10px 8px; text-align: center; }
+#features .fw-sh__lbl { display: block; font-size: 9px; color: #8A7468; margin-bottom: 4px; }
+#features .fw-sh__row { display: flex; align-items: center; justify-content: center; gap: 22px; }
+#features .fw-sh__row b { min-width: 40px; font: 600 22px "Plus Jakarta Sans", sans-serif; color: #5B1E2D; }
+#features .fw-sh__btn { width: 30px; height: 30px; border-radius: 9px; border: 0; padding: 0; background: #EFE9DF; color: var(--fp-ink); font: 400 17px/30px -apple-system, sans-serif; display: inline-block; text-align: center; cursor: pointer; }
+#features .fw-sh__set { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 4px; }
+#features .fw-sh__set i { font-style: normal; font-size: 9px; color: #8A7468; width: 30px; text-align: right; }
+#features .fw-sh__set b { width: 20px; font: 600 13px "Plus Jakarta Sans", sans-serif; color: var(--fp-ink); }
+#features .fw-sh__btn--s { width: 22px; height: 22px; border-radius: 7px; font-size: 13px; line-height: 22px; cursor: default; }
+#features .fw-sh__save { margin-top: auto; height: 34px; border: 0; border-radius: 12px; background: #5B1E2D; color: #F3EFE6; font: 600 12px -apple-system, sans-serif; cursor: pointer; }
+#features .fw-log.is-on { cursor: default; }
+@media (prefers-reduced-motion: reduce) { #features .fp-sheet__panel, #features .fp-sheet::before { transition: none; } }
+
+/* Features-telefoon 1: dagen wippen niet meer omhoog (dat doet de app ook niet) */
+#features .fp-day:hover span, #features .fp-day.is-picked span { transform: none; }
+#features .fw-sh__notes { background: #fff; border-radius: 12px; padding: 6px 10px; text-align: left; }
+#features .fw-sh__notes span { display: block; font-size: 8.5px; color: #8A7468; }
+#features .fw-sh__notes em { display: block; font-style: normal; font-size: 10px; color: #B3A79C; margin-top: 1px; }
+#features .fw-sh__addset { display: block; margin-top: 7px; padding: 5px 0; border: 1px solid #D8D0C4; border-radius: 10px; font-size: 10px; font-weight: 600; color: #5B1E2D; }

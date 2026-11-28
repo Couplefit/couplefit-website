@@ -64,7 +64,7 @@
 </script>
 <link rel="preload" href="/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=20261128c" />
+<link rel="stylesheet" href="/style.css?v=20261128e" />
 
 
 </head>
@@ -1011,8 +1011,8 @@
                   <span class="fw-btn fw-btn--done">Done &#10003;</span>
                 </div>
                 <div class="fw-ex">
-                  <div><strong>Dumbbell Fly</strong><span class="fw-target"><i>Target</i> 3 sets × 15 reps</span><small>Last time: you 10 kg · Partner 6 kg</small></div>
-                  <button type="button" class="fw-btn fw-btn--next fw-log" data-toggle data-tip="Log your sets. Rachelle sees your progress right away." data-step="3"><span class="fw-log__a">Log &rsaquo;</span><span class="fw-log__b">Done &#10003;</span></button>
+                  <div><strong>Dumbbell Fly</strong><span class="fw-target"><i>Target</i> 3 sets × 15 reps</span><small id="fw-fly-last">Last time: you 10 kg · Partner 6 kg</small></div>
+                  <button type="button" class="fw-btn fw-btn--next fw-log" id="fw-fly-log" data-open="fw-sheet" data-step="3" aria-label="Log Dumbbell Fly"><span class="fw-log__a">Log &rsaquo;</span><span class="fw-log__b">Done &#10003;</span></button>
                 </div>
                 <div class="fw-ex">
                   <div><strong>Dumbbell Shoulder Press</strong><span class="fw-target"><i>Target</i> 3 sets × 10 reps</span><small>Last time: Partner 8 kg × 10 reps</small></div>
@@ -1025,6 +1025,27 @@
                 <div class="fw-ex">
                   <div><strong>Cable Triceps Pushdown</strong><span class="fw-target"><i>Target</i> 3 sets × 12 reps</span><small>Not done before</small></div>
                   <span class="fw-btn">Log &rsaquo;</span>
+                </div>
+              </div>
+              <div class="fp-sheet" id="fw-sheet" aria-hidden="true">
+                <div class="fp-sheet__panel">
+                  <span class="fp-sheet__grip"></span>
+                  <div class="fw-sh__head"><div><strong>Dumbbell Fly</strong><small>3 sets · target 15 reps</small></div><button type="button" class="fw-sh__x" data-close aria-label="Close">&times;</button></div>
+                  <div class="fw-sh__img"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 24h28M10 17v14M38 17v14M5 20v8M43 20v8"/></svg></div>
+                  <p class="fw-sh__hint">Last time: 10 kg × 15. Partner: 6 kg × 15.</p>
+                  <div class="fw-sh__notes"><span>Machine notes</span><em>e.g. seat 4, back pad 2</em></div>
+                  <div class="fw-sh__box">
+                    <span class="fw-sh__lbl">Weight (kg)</span>
+                    <div class="fw-sh__row"><span class="fw-sh__btn">&minus;</span><b data-val="10" data-unit="">10</b><button type="button" class="fw-sh__btn" data-inc="2" data-tip="Set your own weight, just like in the app." data-sheet-step="1" aria-label="More weight">+</button></div>
+                  </div>
+                  <div class="fw-sh__box">
+                    <span class="fw-sh__lbl">Reps per set</span>
+                    <div class="fw-sh__set"><i>Set 1</i><span class="fw-sh__btn fw-sh__btn--s">&minus;</span><b>15</b><span class="fw-sh__btn fw-sh__btn--s">+</span></div>
+                    <div class="fw-sh__set"><i>Set 2</i><span class="fw-sh__btn fw-sh__btn--s">&minus;</span><b>15</b><span class="fw-sh__btn fw-sh__btn--s">+</span></div>
+                    <div class="fw-sh__set"><i>Set 3</i><span class="fw-sh__btn fw-sh__btn--s">&minus;</span><b>15</b><span class="fw-sh__btn fw-sh__btn--s">+</span></div>
+                    <span class="fw-sh__addset">+ Add set</span>
+                  </div>
+                  <button type="button" class="fw-sh__save" data-save="#fw-fly-log" data-save-text="#fw-fly-last" data-tip="Saved. Rachelle sees your progress right away." data-sheet-step="2">Save</button>
                 </div>
               </div>
               <nav class="fp-tabs" aria-hidden="true">
@@ -1941,7 +1962,7 @@
 
   
   <script src="main.js?v=12"></script>
-  <script src="/features-phones.js?v=2"></script>
+  <script src="/features-phones.js?v=3"></script>
     <!-- Features: telefoons komen zacht binnen, glans over het scherm, lichte diepte -->
   <script>
   (function () {

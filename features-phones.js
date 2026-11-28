@@ -71,9 +71,50 @@
       tip.style.top = y + 'px';
     }
     function hide() { clearTimeout(timer); tip.classList.remove('is-on'); }
+    /* Logscherm (onderaan omhoog), zoals in de app: openen, gewicht aanpassen, opslaan */
+    var sheet = null;
+    function openSheet(id) {
+      sheet = screen.querySelector('#' + id);
+      if (!sheet) return;
+      hide();
+      sheet.classList.add('is-open');
+      sheet.setAttribute('aria-hidden', 'false');
+    }
+    function closeSheet() {
+      if (!sheet) return;
+      sheet.classList.remove('is-open');
+      sheet.setAttribute('aria-hidden', 'true');
+    }
     function act(el) {
       if (el.hasAttribute('data-toggle')) el.classList.toggle('is-on');
+      if (el.hasAttribute('data-open')) {
+        if (el.classList.contains('is-on')) return;   /* al gelogd */
+        openSheet(el.getAttribute('data-open'));
+      }
+      if (el.hasAttribute('data-inc')) {
+        var v = el.parentNode.querySelector('[data-val]');
+        var n = parseFloat(v.getAttribute('data-val')) + parseFloat(el.getAttribute('data-inc'));
+        v.setAttribute('data-val', n);
+        v.textContent = n;
+      }
+      if (el.hasAttribute('data-close')) closeSheet();
+      if (el.hasAttribute('data-save')) {
+        var t = screen.querySelector(el.getAttribute('data-save'));
+        if (t) t.classList.add('is-on');
+        var txt = screen.querySelector(el.getAttribute('data-save-text'));
+        var kg = sheet && sheet.querySelector('[data-val]');
+        if (txt && kg) txt.textContent = 'Today: you ' + kg.getAttribute('data-val') + ' kg · Partner 6 kg';
+        closeSheet();
+      }
     }
+    /* na opslaan: uitleg bij de knop van de oefening (het logscherm is dan weg) */
+    function afterSave(el) {
+      var t = screen.querySelector(el.getAttribute('data-save')) || el;
+      setTimeout(function () { show(t, el.getAttribute('data-tip')); }, 420);
+    }
+    screen.querySelectorAll('[data-open], [data-close], [data-save]:not([data-tip]), [data-inc]:not([data-tip])').forEach(function (el) {
+      el.addEventListener('click', function () { act(el); });
+    });
     screen.querySelectorAll('[data-tip]').forEach(function (el) {
       el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(el); });
       el.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') hide(); });
@@ -81,6 +122,7 @@
       el.addEventListener('blur', hide);
       el.addEventListener('click', function () {
         act(el);
+        if (el.hasAttribute('data-save')) { afterSave(el); timer = setTimeout(hide, 2600); return; }
         show(el);
         timer = setTimeout(hide, 2600);
       });
@@ -90,12 +132,12 @@
     }, { passive: true });
 
     if (reduce || !('IntersectionObserver' in window)) return;
-    demo(screen, zoomEl, scroller, show, hide, act);
+    demo(screen, zoomEl, scroller, show, hide, act, afterSave);
   }
 
   /* Demo: vloeiend scrollen (CSS-overgang), vinger tikt, uitleg verschijnt.
      Klikken, tikken of een toets in de telefoon stopt de demo meteen. */
-  function demo(screen, zoomEl, scroller, show, hide, act) {
+  function demo(screen, zoomEl, scroller, show, hide, act, afterSave) {
     var stopped = false, waits = [], curY = 0;
     var EASE = 'cubic-bezier(.45, 0, .2, 1)';
     var kids = Array.prototype.slice.call(scroller.children);
@@ -140,10 +182,21 @@
     }
     ['click', 'keydown'].forEach(function (t) { screen.addEventListener(t, stop); });
 
-    async function tap(el) {
+    /* positie binnen de telefoon: in de scrollende pagina, of in het logscherm erboven */
+    function place(el) {
+      if (scroller.contains(el)) {
+        finger.style.left = (leftIn(el) + el.offsetWidth / 2) + 'px';
+        finger.style.top = (scroller.offsetTop + topIn(el) - curY + el.offsetHeight / 2) + 'px';
+        return;
+      }
+      var x = 0, y = 0, e = el;
+      while (e && e !== zoomEl) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+      finger.style.left = (x + el.offsetWidth / 2) + 'px';
+      finger.style.top = (y + el.offsetHeight / 2) + 'px';
+    }
+    async function tap(el, noTip) {
       if (stopped) return;
-      finger.style.left = (leftIn(el) + el.offsetWidth / 2) + 'px';
-      finger.style.top = (scroller.offsetTop + topIn(el) - curY + el.offsetHeight / 2) + 'px';
+      place(el);
       finger.classList.add('is-on');
       await wait(450); if (stopped) return;
       finger.classList.add('is-press');
@@ -152,9 +205,25 @@
       await wait(160); if (stopped) return;
       finger.classList.remove('is-press');
       el.classList.remove('fp-pressed');
-      show(el);
+      if (!noTip) show(el);
       await wait(350); if (stopped) return;
       finger.classList.remove('is-on');
+    }
+    /* Log: logscherm schuift omhoog, gewicht +, opslaan, scherm weg, oefening klaar */
+    async function tapOpen(el) {
+      await tap(el, true); if (stopped) return;
+      var sh = screen.querySelector('#' + el.getAttribute('data-open'));
+      if (!sh) return;
+      await wait(650); if (stopped) return;
+      var sub = Array.prototype.slice.call(sh.querySelectorAll('[data-sheet-step]'))
+        .sort(function (a, b) { return a.getAttribute('data-sheet-step') - b.getAttribute('data-sheet-step'); });
+      for (var k = 0; k < sub.length; k++) {
+        var save = sub[k].hasAttribute('data-save');
+        await tap(sub[k], save); if (stopped) return;
+        if (save) { afterSave(sub[k]); await wait(500); }
+        await wait(2100); if (stopped) return;
+        hide(); await wait(250); if (stopped) return;
+      }
     }
 
     async function run() {
@@ -162,7 +231,9 @@
       await wait(1400); if (stopped) return;
       for (var i = 0; i < steps.length; i++) {
         await glide(center(steps[i])); if (stopped) return;
-        await wait(200); await tap(steps[i]); await wait(2400); if (stopped) return;
+        await wait(200);
+        if (steps[i].hasAttribute('data-open')) { await tapOpen(steps[i]); if (stopped) return; continue; }
+        await tap(steps[i]); await wait(2400); if (stopped) return;
         hide(); await wait(250); if (stopped) return;
       }
       await glide(0); if (stopped) return;
