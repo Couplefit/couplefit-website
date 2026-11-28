@@ -4255,3 +4255,22 @@ html:not(.cf-founding-closed) #main .cf-closed-only { display: none !important; 
 #features .fw-sh__notes span { display: block; font-size: 8.5px; color: #8A7468; }
 #features .fw-sh__notes em { display: block; font-style: normal; font-size: 10px; color: #B3A79C; margin-top: 1px; }
 #features .fw-sh__addset { display: block; margin-top: 7px; padding: 5px 0; border: 1px solid #D8D0C4; border-radius: 10px; font-size: 10px; font-weight: 600; color: #5B1E2D; }
+
+/* Features-telefoon 2: Solo of Couple (begint op Solo; tik op de schakelaar) */
+#features .fw-mode { cursor: pointer; }
+#features .fw-switch { background: #C9D3DF; transition: background .3s ease; }
+#features .fw-switch::after { left: 2px; transition: left .3s cubic-bezier(.2,.8,.2,1); }
+#features .fw-mode.is-on .fw-switch { background: #1E2A44; }
+#features .fw-mode.is-on .fw-switch::after { left: 16px; }
+#features .fw-mode span:first-child { color: var(--fp-ink); font-weight: 600; }
+#features .fw-mode.is-on span:first-child { color: #8A7468; font-weight: 400; }
+#features .fw-mode.is-on span:last-child { color: var(--fp-ink); font-weight: 600; }
+#features .fw-partner { max-height: 0; margin-top: 0; opacity: 0; overflow: hidden; transition: max-height .45s ease, margin-top .45s ease, opacity .35s ease; }
+#features .fp-screen:has(.fw-mode.is-on) .fw-partner { max-height: 20px; margin-top: 7px; opacity: .85; }
+#features .fw-c { display: none; }
+#features .fp-screen:has(.fw-mode.is-on) .fw-s { display: none; }
+#features .fp-screen:has(.fw-mode.is-on) .fw-c { display: inline; animation: fwIn .45s ease; }
+@keyframes fwIn { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+/* Features-telefoon 3: één keer gelogd voor allebei (twee bolletjes) */
+#features .fn-who--2 { right: 7px; }

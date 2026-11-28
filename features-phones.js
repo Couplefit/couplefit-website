@@ -103,7 +103,12 @@
         if (t) t.classList.add('is-on');
         var txt = screen.querySelector(el.getAttribute('data-save-text'));
         var kg = sheet && sheet.querySelector('[data-val]');
-        if (txt && kg) txt.textContent = 'Today: you ' + kg.getAttribute('data-val') + ' kg · Partner 6 kg';
+        if (txt && kg) {
+          var v2 = kg.getAttribute('data-val');
+          var so = txt.querySelector('.fw-s'), co = txt.querySelector('.fw-c');
+          if (so) so.textContent = el.getAttribute('data-save-solo').replace('{kg}', v2);
+          if (co) co.textContent = el.getAttribute('data-save-couple').replace('{kg}', v2);
+        }
         closeSheet();
       }
     }

@@ -64,7 +64,7 @@
 </script>
 <link rel="preload" href="/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=20261128e" />
+<link rel="stylesheet" href="/style.css?v=20261128f" />
 
 
 </head>
@@ -993,7 +993,7 @@
                 </div>
                 <div class="fw-head">
                   <h3>Workout</h3>
-                  <div class="fw-mode" tabindex="0" data-tip="Couple view: your workout with Rachelle's progress right next to it." data-step="1"><span>Solo</span><i class="fw-switch"></i><span>Couple</span></div>
+                  <div class="fw-mode" data-toggle tabindex="0" role="switch" data-tip="Couple view: Rachelle's progress and weights appear next to yours." data-step="1"><span>Solo</span><i class="fw-switch"></i><span>Couple</span></div>
                 </div>
                 <div class="fn-day fw-day"><i>&lsaquo;</i>Today<i>&rsaquo;</i></div>
                 <div class="fw-card">
@@ -1003,23 +1003,23 @@
                   <div class="fw-partner" tabindex="0" data-tip="Rachelle is training too. You'll know the moment she finishes." data-step="4"><span class="fw-bar fw-bar--r"><i></i></span><span>Rachelle 4/6 done</span></div>
                 </div>
                 <div class="fw-ex is-done">
-                  <div><strong>Barbell Bench Press</strong><span class="fw-target"><i>Target</i> 3 sets × 8 reps</span><small tabindex="0" data-tip="Same exercises, your own weights. You see what Rachelle lifted too." data-step="2">Today: you 40 kg · Partner 22.5 kg</small></div>
+                  <div><strong>Barbell Bench Press</strong><span class="fw-target"><i>Target</i> 3 sets × 8 reps</span><small tabindex="0" data-tip="Same exercises, your own weights. You see what Rachelle lifted too." data-step="2"><span class="fw-s">Today: 40 kg × 8 reps</span><span class="fw-c">Today: you 40 kg · Partner 22.5 kg</span></small></div>
                   <span class="fw-btn fw-btn--done">Done &#10003;</span>
                 </div>
                 <div class="fw-ex is-done">
-                  <div><strong>Incline Dumbbell Bench Press</strong><span class="fw-target"><i>Target</i> 3 sets × 10 reps</span><small>Today: you 16 kg · Partner 10 kg</small></div>
+                  <div><strong>Incline Dumbbell Bench Press</strong><span class="fw-target"><i>Target</i> 3 sets × 10 reps</span><small><span class="fw-s">Today: 16 kg × 10 reps</span><span class="fw-c">Today: you 16 kg · Partner 10 kg</span></small></div>
                   <span class="fw-btn fw-btn--done">Done &#10003;</span>
                 </div>
                 <div class="fw-ex">
-                  <div><strong>Dumbbell Fly</strong><span class="fw-target"><i>Target</i> 3 sets × 15 reps</span><small id="fw-fly-last">Last time: you 10 kg · Partner 6 kg</small></div>
+                  <div><strong>Dumbbell Fly</strong><span class="fw-target"><i>Target</i> 3 sets × 15 reps</span><small id="fw-fly-last"><span class="fw-s">Last time: 10 kg × 15 reps</span><span class="fw-c">Last time: you 10 kg · Partner 6 kg</span></small></div>
                   <button type="button" class="fw-btn fw-btn--next fw-log" id="fw-fly-log" data-open="fw-sheet" data-step="3" aria-label="Log Dumbbell Fly"><span class="fw-log__a">Log &rsaquo;</span><span class="fw-log__b">Done &#10003;</span></button>
                 </div>
                 <div class="fw-ex">
-                  <div><strong>Dumbbell Shoulder Press</strong><span class="fw-target"><i>Target</i> 3 sets × 10 reps</span><small>Last time: Partner 8 kg × 10 reps</small></div>
+                  <div><strong>Dumbbell Shoulder Press</strong><span class="fw-target"><i>Target</i> 3 sets × 10 reps</span><small><span class="fw-s">Not done before</span><span class="fw-c">Last time: Partner 8 kg × 10 reps</span></small></div>
                   <span class="fw-btn">Log &rsaquo;</span>
                 </div>
                 <div class="fw-ex">
-                  <div><strong>Cable Overhead Triceps Extension</strong><span class="fw-target"><i>Target</i> 3 sets × 12 reps</span><small>Last time: Partner 12.5 kg × 12 reps</small></div>
+                  <div><strong>Cable Overhead Triceps Extension</strong><span class="fw-target"><i>Target</i> 3 sets × 12 reps</span><small><span class="fw-s">Not done before</span><span class="fw-c">Last time: Partner 12.5 kg × 12 reps</span></small></div>
                   <span class="fw-btn">Log &rsaquo;</span>
                 </div>
                 <div class="fw-ex">
@@ -1045,7 +1045,7 @@
                     <div class="fw-sh__set"><i>Set 3</i><span class="fw-sh__btn fw-sh__btn--s">&minus;</span><b>15</b><span class="fw-sh__btn fw-sh__btn--s">+</span></div>
                     <span class="fw-sh__addset">+ Add set</span>
                   </div>
-                  <button type="button" class="fw-sh__save" data-save="#fw-fly-log" data-save-text="#fw-fly-last" data-tip="Saved. Rachelle sees your progress right away." data-sheet-step="2">Save</button>
+                  <button type="button" class="fw-sh__save" data-save="#fw-fly-log" data-save-text="#fw-fly-last" data-save-solo="Today: {kg} kg × 15 reps" data-save-couple="Today: you {kg} kg · Partner 6 kg" data-tip="Saved. Rachelle sees your progress right away." data-sheet-step="2">Save</button>
                 </div>
               </div>
               <nav class="fp-tabs" aria-hidden="true">
@@ -1080,7 +1080,7 @@
                 </div>
                 <div class="fn-card">
                   <div class="fn-card__row">
-                    <div class="fn-ring" tabindex="0" data-tip="Calories left today. The outer ring is you, the inner ring is Rachelle." data-step="3">
+                    <div class="fn-ring" tabindex="0" data-tip="Calories left today. The outer ring is you, the inner ring is Rachelle.">
                       <svg viewBox="0 0 100 100" aria-hidden="true">
                         <circle class="fn-ring__track" cx="50" cy="50" r="44"/>
                         <circle class="fn-ring__track" cx="50" cy="50" r="34"/>
@@ -1106,13 +1106,13 @@
                 </div>
                 <div class="fn-meal fn-meal--full">
                   <div class="fn-meal__head"><strong>Lunch</strong><span>568 kcal</span><span class="fn-av fn-av--m">M</span><span class="fn-av fn-av--r">R</span><button type="button" class="fn-add" data-tip="Add food: snap a photo, scan a barcode or search." aria-label="Add food">+</button></div>
-                  <div class="fn-item"><span class="fn-thumb">P<i class="fn-who fn-who--m">M</i></span><div><strong>Chicken poke bowl</strong><small>420 g · P 42 C 64 F 14</small></div><b>568<em>kcal</em></b></div>
+                  <div class="fn-item" tabindex="0" data-tip="Logged once, for both of you. It shows up on Rachelle's phone automatically." data-step="1"><span class="fn-thumb">P<i class="fn-who fn-who--r fn-who--2">R</i><i class="fn-who fn-who--m">M</i></span><div><strong>Chicken poke bowl</strong><small>420 g · P 42 C 64 F 14</small></div><b>568<em>kcal</em></b></div>
                 </div>
-                <div class="fn-meal fn-meal--full" tabindex="0" data-tip="One dinner, two portions: each sized to your own goal." data-step="1">
+                <div class="fn-meal fn-meal--full" tabindex="0" data-tip="Logged for both of you, with a portion that fits each of your goals." data-step="2">
                   <div class="fn-meal__head"><strong>Dinner</strong><span>1060 kcal</span><span class="fn-av fn-av--m">M</span><span class="fn-av fn-av--r">R</span><button type="button" class="fn-add" data-tip="Add food: snap a photo, scan a barcode or search." aria-label="Add food">+</button></div>
                   <div class="fn-item"><span class="fn-thumb">S<i class="fn-who fn-who--m">M</i></span><div><strong>Salmon &amp; sweet potato</strong><small>480 g · P 46 C 52 F 22</small></div><b>590<em>kcal</em></b></div><div class="fn-item"><span class="fn-thumb">S<i class="fn-who fn-who--r">R</i></span><div><strong>Salmon &amp; sweet potato</strong><small>380 g · P 36 C 41 F 17</small></div><b>470<em>kcal</em></b></div>
                 </div>
-                <div class="fn-meal" data-step="2" data-tip="Add food: snap a photo, scan a barcode or search." tabindex="0">
+                <div class="fn-meal" data-step="3" data-tip="Add food: snap a photo, scan a barcode or search. Log it for yourself or for both." tabindex="0">
                   <div class="fn-meal__head"><strong>Snack</strong><span>0 kcal</span><button type="button" class="fn-add" aria-label="Add food" tabindex="-1">+</button></div>
                 </div>
               </div>
@@ -1134,7 +1134,7 @@
     <div class="feature-copy">
         <p class="cf-pain">“Our motivation fades after a few weeks.”</p>
       <h2 class="section-title-md mb-12">Show up for each other</h2>
-      <p class="feature-description">Shared goals, couple challenges and a streak you protect together. On the hard days, your partner is the reason you still go.</p>
+      <p class="feature-description">Earn badges together, from your first workout to days you both show up. Cheer each other on with every badge you unlock. On the hard days, your partner is the reason you still go.</p>
     </div>
     <div class="feature-visual slide-in">
       <div class="mockup-wrapper">
@@ -1962,7 +1962,7 @@
 
   
   <script src="main.js?v=12"></script>
-  <script src="/features-phones.js?v=3"></script>
+  <script src="/features-phones.js?v=4"></script>
     <!-- Features: telefoons komen zacht binnen, glans over het scherm, lichte diepte -->
   <script>
   (function () {
