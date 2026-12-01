@@ -795,7 +795,7 @@ h1, h2 {
   font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
   font-weight: 700;
   font-size: 22px;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: #1E2A44;
   line-height: 1;
 }
@@ -2375,8 +2375,9 @@ body footer.cf-footer.cf-footer {
   font-family: var(--cf-body);
 }
 body footer.cf-footer.cf-footer .cf-footer__top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
-body footer.cf-footer.cf-footer .cf-footer__logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 14px; }
-body footer.cf-footer.cf-footer .cf-footer__logo svg { width: 36px; height: 26px; }
+body footer.cf-footer.cf-footer .cf-footer__logo { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; margin-bottom: 14px; }
+/* Logo zweeft in een ivoren cirkel, zodat de donkerblauwe overlap zichtbaar blijft op de donkere footer */
+body footer.cf-footer.cf-footer .cf-footer__logo svg { box-sizing: border-box; width: 52px; height: 52px; padding: 13px 9px; border-radius: 50%; background: var(--cf-ivory, #F3EFE6); box-shadow: 0 8px 20px rgba(0,0,0,.28), 0 0 0 1px rgba(243,239,230,.06); flex-shrink: 0; }
 body footer.cf-footer.cf-footer .cf-footer__logo span { font: 700 22px var(--cf-display); letter-spacing: -0.02em; color: var(--cf-ivory); }
 body footer.cf-footer.cf-footer .cf-footer__brand p { margin: 0 0 22px; font-size: 15px; line-height: 1.6; max-width: 32ch; color: rgba(243,239,230,.75); text-align: left; }
 body footer.cf-footer.cf-footer .cf-footer__social { display: flex; gap: 10px; }
