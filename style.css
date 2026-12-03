@@ -4275,3 +4275,9 @@ html:not(.cf-founding-closed) #main .cf-closed-only { display: none !important; 
 
 /* Features-telefoon 3: één keer gelogd voor allebei (twee bolletjes) */
 #features .fn-who--2 { right: 7px; }
+
+/* ===== Hero: store-badges (live, verborgen tot launch) ===== */
+#main .cf-hero .cf-stores[hidden] { display: none; }
+#main .cf-hero a.cf-store { text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+#main .cf-hero a.cf-store:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(30,42,68,.16), 0 12px 22px -10px rgba(30,42,68,.55); }
+#main .cf-hero a.cf-store:focus-visible { outline: 2px solid var(--cf-burgundy, #5B1E2D); outline-offset: 3px; }
