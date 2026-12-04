@@ -1255,3 +1255,9 @@ html.m-js .m-reveal.m-in { opacity: 1; transform: none; filter: none; }
   #main#main#main#main#main#main #features .feature-row-1 .mockup-wrapper { margin-top: 0 !important; padding-top: 0 !important; }
   #main#main#main#main#main#main #features .feature-row-1 .feature-device { margin-top: 0 !important; }
 }
+
+/* Sound familiar: ondertitel op één regel (op brede schermen) */
+@media (min-width: 1025px) {
+  #main#main#main#main#main#main #testimonials .cf-tst__head { grid-template-columns: minmax(0, 1fr) auto; }
+  #main#main#main#main#main#main #testimonials .cf-tst__lead { max-width: none; white-space: nowrap; }
+}
