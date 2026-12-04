@@ -664,12 +664,17 @@ html.m-js .m-reveal.m-in { opacity: 1; transform: none; filter: none; }
 }
 @keyframes m-flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
-/* dunne voortgangsbalk bovenaan */
-.m-progress {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 300; pointer-events: none;
-  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
-  background: linear-gradient(90deg, #5B1E2D, #7C2C3A 40%, #7A8FAE 80%, #B7C6D6);
-  box-shadow: 0 0 12px rgba(124, 44, 58, .45);
+/* voortgang: lijn die rond de header meeloopt (modern.js tekent een <svg class="m-hprog">) */
+html body .site-header .m-hprog {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible; z-index: 3;
+  opacity: 0; transition: opacity .4s ease;
+}
+html body .site-header .m-hprog.m-hprog--on { opacity: 1; }
+html body .site-header .m-hprog path {
+  fill: none; stroke: url(#m-hprog-g); stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 4px rgba(124, 44, 58, .45));
 }
 
 /* kaarten kantelen licht mee met de muis (alleen op computer) */
@@ -715,7 +720,7 @@ html.m-js .m-reveal.m-in { opacity: 1; transform: none; filter: none; }
   #main#main#main#main#main#main #cf-pricing .cf-plan--pop,
   #main#main#main#main#main#main #cta .cf-join__card,
   #main#main#main#main#main#main .cf-label::before { animation: none !important; }
-  .m-progress { display: none; }
+  .m-hprog { display: none; }
 }
 
 /* ---------- 17. Pricing: eigen paneel, nette kaarten ---------- */

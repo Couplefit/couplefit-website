@@ -3,7 +3,7 @@
 // 1. Titels en kaarten schuiven zacht in beeld tijdens het scrollen.
 // 2. Een zachte lichtvlek volgt de muis over de kaarten (alleen met muis).
 // 3. De vaag-strook bovenaan verschijnt pas na de hero.
-// 4. Levendig: kleurwolken, kleurverloop op één woord, voortgangsbalk, kantelende kaarten.
+// 4. Levendig: kleurwolken, kleurverloop op één woord, voortgangslijn rond de header, kantelende kaarten.
 // 5. Story: de verhaallijn loopt vol tijdens het scrollen.
 // 6. Pricing: past in één scherm.
 // 7. Menuknoppen: elke sectie landt direct onder de header.
@@ -116,22 +116,55 @@
     }
   }
 
-  // ---- 4c. Voortgangsbalk bovenaan ----
+  // ---- 4c. Voortgang: een lijn die rond de header meeloopt terwijl je scrolt ----
   if (!reduce) {
-    var bar = document.createElement('div');
-    bar.className = 'm-progress';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bar);
-    var ticking = false;
-    var setBar = function () {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max) : 0);
-      ticking = false;
+    var NS = 'http://www.w3.org/2000/svg';
+    var hp = null, hpPath = null, hpTick = false;
+    var drawRing = function (h) {
+      var w = h.offsetWidth, ht = h.offsetHeight, i = 1.5;
+      var rad = parseFloat(getComputedStyle(h).borderTopLeftRadius) || ht / 2;
+      var r = Math.min(rad, (ht - 2 * i) / 2), x0 = i, y0 = i, x1 = w - i, y1 = ht - i, cx = w / 2;
+      hp.setAttribute('viewBox', '0 0 ' + w + ' ' + ht);
+      hpPath.setAttribute('d',
+        // tegen de klok in: midden boven → links omlaag → onderlangs → rechts omhoog
+        'M' + cx + ',' + y0 + ' H' + (x0 + r) + ' A' + r + ',' + r + ' 0 0 0 ' + x0 + ',' + (y0 + r) +
+        ' V' + (y1 - r) + ' A' + r + ',' + r + ' 0 0 0 ' + (x0 + r) + ',' + y1 +
+        ' H' + (x1 - r) + ' A' + r + ',' + r + ' 0 0 0 ' + x1 + ',' + (y1 - r) +
+        ' V' + (y0 + r) + ' A' + r + ',' + r + ' 0 0 0 ' + (x1 - r) + ',' + y0 + ' Z');
     };
+    var setRing = function () {
+      hpTick = false;
+      if (!hpPath) return;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      hpPath.style.strokeDashoffset = (1 - p).toFixed(4);
+      hp.classList.toggle('m-hprog--on', p > 0.002);
+    };
+    var initRing = function () {
+      var h = document.querySelector('.site-header');
+      if (!h || h.querySelector('.m-hprog')) return !!h;
+      hp = document.createElementNS(NS, 'svg');
+      hp.setAttribute('class', 'm-hprog');
+      hp.setAttribute('aria-hidden', 'true');
+      hp.setAttribute('preserveAspectRatio', 'none');
+      hp.innerHTML = '<defs><linearGradient id="m-hprog-g" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#5B1E2D"/><stop offset=".5" stop-color="#7C2C3A"/><stop offset="1" stop-color="#7A8FAE"/></linearGradient></defs>';
+      hpPath = document.createElementNS(NS, 'path');
+      hpPath.setAttribute('pathLength', '1');
+      hp.appendChild(hpPath);
+      h.appendChild(hp);
+      drawRing(h);
+      if ('ResizeObserver' in window) new ResizeObserver(function () { drawRing(h); }).observe(h);
+      setRing();
+      return true;
+    };
+    if (!initRing()) {
+      var tries = 0, iv = setInterval(function () { if (initRing() || ++tries > 50) clearInterval(iv); }, 100);
+    }
     window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(setBar); }
+      if (!hpTick) { hpTick = true; requestAnimationFrame(setRing); }
     }, { passive: true });
-    setBar();
+    window.addEventListener('resize', setRing);
   }
 
   // ---- 4d. Kaarten kantelen licht mee met de muis ----
