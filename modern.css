@@ -1,0 +1,1231 @@
+/* =====================================================================
+   CoupleFit – moderne opmaaklaag (4 december 2026)
+   ---------------------------------------------------------------------
+   Alleen opmaak. Teksten en het kleurenpalet (Burgundy & Blue) blijven
+   hetzelfde. Dit bestand wordt NA style.css geladen en wint daarom.
+   Terug naar de oude look? Haal in index.html de regels met
+   modern.css en modern.js weg.
+
+   Opbouw:
+   1. Basis (achtergrond, korrel, typografie)
+   2. Header
+   3. Hero (licht, met zachte gloed)
+   4. Sectietitels en labels
+   5. Knoppen
+   6. Kaarten (glas, verlooprand, spotlight)
+   7. "Less planning" (bento)
+   8. Features (licht paneel)
+   9. "Built for couples like you"
+   10. Pricing
+   11. Our Story
+   12. FAQ
+   13. Aanmelden
+   14. Footer
+   15. Animaties bij scrollen
+   ===================================================================== */
+
+:root {
+  /* palet (zelfde kleuren als style.css) */
+  --m-bg: #FAF8F5;
+  --m-ink: #1E2A44;
+  --m-text: #3A4560;
+  --m-label: #56698A;
+  --m-burgundy: #5B1E2D;
+  --m-burgundy-2: #7C2C3A;
+  --m-powder: #B7C6D6;
+  --m-dusty: #7A8FAE;
+  --m-softblue: #E6ECF2;
+  --m-ivory: #F3EFE6;
+  --m-beige: #EFEAE0;
+  /* afgeleid: donkerste tint van de titelkleur, alleen in de footer */
+  --m-night: #161F35;
+
+  --m-hair: rgba(30, 42, 68, .08);
+  --m-ease: cubic-bezier(.22, 1, .36, 1);
+  --m-radius: 28px;
+
+  /* korrel (maakt verlopen rijker, voorkomt 'banding') */
+  --m-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 1. Basis ---------- */
+html { background: var(--m-bg); }
+html body { background: transparent; }
+
+/* zachte kleurwolken achter de hele pagina */
+html body::before {
+  content: "";
+  position: fixed; inset: -10vh -10vw; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40vw 40vw at 8% 35%, rgba(183, 198, 214, .30), transparent 70%),
+    radial-gradient(36vw 36vw at 95% 60%, rgba(91, 30, 45, .07), transparent 70%),
+    radial-gradient(50vw 30vw at 50% 110%, rgba(239, 234, 224, .9), transparent 70%);
+}
+html body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--m-grain); opacity: .05; mix-blend-mode: multiply;
+}
+
+::selection { background: rgba(91, 30, 45, .85); color: var(--m-ivory); }
+
+/* scherpere display-typografie */
+#main#main#main#main#main#main h1,
+#main#main#main#main#main#main h2 { text-wrap: balance; }
+
+/* ---------- 2. Header ---------- */
+html body .site-header.site-header {
+  background: rgba(255, 255, 255, .62) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid rgba(255, 255, 255, .7) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .8) inset,
+    0 0 0 1px rgba(30, 42, 68, .06),
+    0 18px 50px -18px rgba(22, 31, 53, .35) !important;
+}
+html body .site-header.site-header.is-scrolled { background: rgba(255, 255, 255, .78) !important; }
+html body .site-header .cf-nav a { color: var(--m-ink); opacity: .72; }
+html body .site-header .cf-nav a:hover { opacity: 1; }
+html body .site-header.site-header .cf-cta {
+  background: linear-gradient(180deg, var(--m-burgundy-2), var(--m-burgundy)) !important;
+  color: var(--m-ivory) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 0 1px rgba(91, 30, 45, .9), 0 8px 22px -8px rgba(91, 30, 45, .7);
+}
+html body .site-header.site-header .cf-cta:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 0 1px rgba(91, 30, 45, .9), 0 12px 30px -8px rgba(124, 44, 58, .85); }
+/* de vaag-strook bovenaan pas tonen na de hero */
+html body .header-fade {
+  background: rgba(250, 248, 245, .8);
+  opacity: 0; transition: opacity .3s ease;
+}
+html.m-past-hero body .header-fade { opacity: 1; }
+html body .site-header .logo-text,
+html body .site-header .cf-nav a,
+html body .site-header.site-header { transition: background .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, padding .25s ease; }
+
+/* ---------- 3. Hero (licht en luchtig) ---------- */
+#main#main#main#main#main#main section.cf-hero.cf-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: min(1400px, calc(100% - 32px)) !important;
+  max-width: none;
+  margin: 16px auto 0 !important;
+  min-height: min(calc(100svh - 110px), 860px);
+  padding: 64px max(40px, calc((100% - 1120px) / 2)) 64px !important;
+  border-radius: 40px !important;
+  border: 1px solid rgba(255, 255, 255, .95);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFAF7 100%) !important;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 40px 80px -50px rgba(30, 42, 68, .35) !important;
+}
+
+#main#main#main#main#main#main .cf-hero .cf-hero__launch {
+  background: rgba(255, 255, 255, .75);
+  border: 1px solid var(--m-hair);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 18px -10px rgba(30, 42, 68, .35);
+}
+#main#main#main#main#main#main .cf-hero .cf-hero__launch i {
+  box-shadow: 0 0 0 4px rgba(91, 30, 45, .12), 0 0 10px rgba(124, 44, 58, .5);
+  animation: m-pulse 2.4s ease-in-out infinite;
+}
+@keyframes m-pulse { 50% { box-shadow: 0 0 0 7px rgba(91, 30, 45, .06), 0 0 14px rgba(124, 44, 58, .35); } }
+
+#main#main#main#main#main#main .cf-hero .cf-hero__title {
+  font-size: clamp(44px, 5.4vw, 76px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  font-weight: 600;
+  max-width: 12.5ch;
+  color: var(--m-ink);
+  background: linear-gradient(180deg, var(--m-ink) 40%, #4A5A7C 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: .06em;
+}
+#main#main#main#main#main#main .cf-hero .cf-hero__lead { font-size: 19px; }
+
+/* tweede knop: wit glas */
+#main#main#main#main#main#main .cf-hero .cf-btn--ghost {
+  background: rgba(255, 255, 255, .75);
+  border-color: rgba(30, 42, 68, .1);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 20px -12px rgba(30, 42, 68, .35);
+}
+#main#main#main#main#main#main .cf-hero .cf-btn--ghost:hover { background: #fff; border-color: rgba(30, 42, 68, .22); }
+
+/* het podium van de telefoon: zachte gloed en ringen i.p.v. een blauw blok */
+#main#main#main#main#main#main .cf-hero .cf-stage {
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+#main#main#main#main#main#main .cf-hero .cf-stage::before,
+#main#main#main#main#main#main .cf-hero .cf-stage::after {
+  width: 78%; left: 11%; right: auto;
+  border: 1px solid rgba(30, 42, 68, .07);
+  background: radial-gradient(circle, rgba(255, 255, 255, .9), rgba(230, 236, 242, .5) 45%, transparent 68%);
+}
+#main#main#main#main#main#main .cf-hero .cf-stage::after {
+  width: 104%; left: -2%;
+  border-color: rgba(30, 42, 68, .05);
+  background: conic-gradient(from 200deg, transparent 0 70%, rgba(91, 30, 45, .28) 80%, transparent 90%);
+  -webkit-mask: radial-gradient(circle, transparent 69.6%, #000 70%);
+  mask: radial-gradient(circle, transparent 69.6%, #000 70%);
+  animation: m-spin 18s linear infinite;
+}
+@keyframes m-spin { to { transform: translateY(-50%) rotate(360deg); } }
+#main#main#main#main#main#main .cf-hero .cf-phone {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .3),
+    0 2px 4px rgba(30, 42, 68, .12),
+    0 40px 80px -30px rgba(30, 42, 68, .45),
+    0 60px 100px -50px rgba(91, 30, 45, .35);
+}
+
+@media (max-width: 900px) {
+  #main#main#main#main#main#main section.cf-hero.cf-hero {
+    width: calc(100% - 16px) !important;
+    padding: 48px 28px 40px !important;
+    border-radius: 32px !important;
+    min-height: 0;
+  }
+}
+@media (max-width: 768px) {
+  #main#main#main#main#main#main section.cf-hero.cf-hero { margin-top: 10px !important; padding: 40px 18px 32px !important; }
+  #main#main#main#main#main#main .cf-hero .cf-hero__title { font-size: clamp(42px, 12vw, 56px); margin-left: auto; margin-right: auto; }
+}
+
+/* ---------- 4. Sectietitels en labels ---------- */
+#main#main#main#main#main#main .cf-label {
+  display: flex; align-items: center; gap: 8px;
+  width: fit-content; margin: 0 auto 16px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid var(--m-hair);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 6px 16px -10px rgba(30, 42, 68, .35);
+  font-size: 11.5px; letter-spacing: .14em; opacity: 1;
+  color: var(--m-burgundy);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+#main#main#main#main#main#main .cf-label::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none;
+  background: var(--m-burgundy);
+  box-shadow: 0 0 0 3px rgba(91, 30, 45, .12), 0 0 10px rgba(124, 44, 58, .6);
+}
+#main#main#main#main#main#main #faq .cf-label,
+#main#main#main#main#main#main #cta .cf-join__brand .cf-label,
+#main#main#main#main#main#main #story .cf-story__eyebrow.cf-label { margin-left: 0; margin-right: 0; }
+#main#main#main#main#main#main #story .cf-story__eyebrow.cf-label { display: flex; padding: 6px 12px 6px 10px; border: 1px solid var(--m-hair); background: rgba(255, 255, 255, .7); border-radius: 999px; }
+#main#main#main#main#main#main #cta .cf-join__brand .cf-label { background: transparent; border: 0; box-shadow: none; padding: 0; }
+#main#main#main#main#main#main #cta .cf-join__brand .cf-label::before { display: none; }
+
+/* grote sectietitels: strakker, groter en met een subtiel verloop */
+#main#main#main#main#main#main .cf-bento__title,
+#main#main#main#main#main#main .cf-tst__title,
+#main#main#main#main#main#main .cf-price__title,
+#main#main#main#main#main#main .cf-story__title,
+#main#main#main#main#main#main .cf-faq__title,
+#main#main#main#main#main#main .cf-signup__title {
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+  color: var(--m-ink);
+  background: linear-gradient(180deg, var(--m-ink) 45%, #3A4A6E 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: .06em;
+}
+#main#main#main#main#main#main .cf-bento__title,
+#main#main#main#main#main#main .cf-tst__title,
+#main#main#main#main#main#main .cf-price__title {
+  font-size: clamp(34px, 4.6vw, 60px);
+}
+#main#main#main#main#main#main .cf-bento__title { max-width: 16ch; margin-left: auto; margin-right: auto; }
+#main#main#main#main#main#main .cf-faq__title { font-size: clamp(44px, 5.4vw, 72px); }
+#main#main#main#main#main#main .cf-story__title,
+#main#main#main#main#main#main .cf-signup__title { font-size: clamp(36px, 4.6vw, 60px); }
+#main#main#main#main#main#main .cf-story__subtitle { letter-spacing: -.03em; color: var(--m-ink); }
+#main#main#main#main#main#main .cf-bento__lead,
+#main#main#main#main#main#main .cf-price__lead,
+#main#main#main#main#main#main .cf-tst__lead { color: var(--m-label); }
+
+/* ---------- 5. Knoppen ---------- */
+#main#main#main#main#main#main .cf-btn { position: relative; overflow: hidden; transition: transform .25s var(--m-ease), box-shadow .25s ease, background .25s ease, border-color .25s ease; }
+#main#main#main#main#main#main .cf-btn--primary,
+#main#main#main#main#main#main .cf-signup__btn,
+#main#main#main#main#main#main .cf-story__more,
+#main#main#main#main#main#main #cf-pricing .cf-plan--pop .cf-plan__cta {
+  background: linear-gradient(180deg, var(--m-burgundy-2) 0%, var(--m-burgundy) 100%) !important;
+  color: var(--m-ivory) !important;
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    0 0 0 1px rgba(91, 30, 45, .95),
+    0 10px 26px -10px rgba(91, 30, 45, .75);
+  position: relative; overflow: hidden;
+}
+#main#main#main#main#main#main .cf-btn--primary:hover,
+#main#main#main#main#main#main .cf-signup__btn:hover,
+#main#main#main#main#main#main .cf-story__more:hover,
+#main#main#main#main#main#main #cf-pricing .cf-plan--pop .cf-plan__cta:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .25),
+    0 0 0 1px rgba(91, 30, 45, .95),
+    0 16px 36px -10px rgba(124, 44, 58, .9);
+}
+/* lichtstreep die over de knop glijdt bij hover */
+#main#main#main#main#main#main .cf-btn--primary::after,
+#main#main#main#main#main#main .cf-signup__btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent);
+  transform: skewX(-20deg); pointer-events: none;
+  transition: left .7s var(--m-ease);
+}
+#main#main#main#main#main#main .cf-btn--primary:hover::after,
+#main#main#main#main#main#main .cf-signup__btn:hover::after { left: 130%; }
+
+/* ---------- 6. Kaarten: glas, verlooprand, spotlight ---------- */
+/* de spotlight is een <span class="m-spot"> die modern.js toevoegt */
+.m-spot {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200px), rgba(183, 198, 214, .32), transparent 45%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.m-spot--dark { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200px), rgba(183, 198, 214, .14), transparent 45%); }
+.m-spot--warm { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200px), rgba(124, 44, 58, .12), transparent 45%); }
+.m-has-spot:hover > .m-spot { opacity: 1; }
+.m-has-spot { position: relative; isolation: isolate; }
+
+/* ---------- 7. Less planning (bento) ---------- */
+#main#main#main#main#main#main #sync .cf-tile {
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow:
+    0 0 0 1px rgba(30, 42, 68, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    0 1px 2px rgba(30, 42, 68, .04),
+    0 24px 50px -28px rgba(30, 42, 68, .30);
+  border-radius: var(--m-radius);
+  overflow: hidden;
+}
+#main#main#main#main#main#main #sync .cf-tile:hover {
+  box-shadow:
+    0 0 0 1px rgba(91, 30, 45, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    0 2px 4px rgba(30, 42, 68, .05),
+    0 36px 70px -30px rgba(30, 42, 68, .40);
+}
+#main#main#main#main#main#main #sync .cf-tile h3 { letter-spacing: -.025em; }
+#main#main#main#main#main#main #sync .cf-tile .cf-ui {
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 18px 40px -20px rgba(30, 42, 68, .35);
+}
+
+/* "quote"-pilletjes */
+#main#main#main#main#main#main .cf-pain {
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid var(--m-hair);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+
+/* ---------- 8. Features: licht paneel met zachte gloed ---------- */
+#main#main#main#main#main#main #features#features#features {
+  position: relative; isolation: isolate;
+  width: calc(100% - 24px) !important;
+  margin: 24px auto 24px !important;
+  border-radius: 40px !important;
+  overflow: clip;
+  background:
+    radial-gradient(40% 22% at 85% 12%, rgba(183, 198, 214, .45), transparent 70%),
+    radial-gradient(40% 20% at 10% 40%, rgba(239, 234, 224, .95), transparent 70%),
+    radial-gradient(40% 20% at 90% 68%, rgba(91, 30, 45, .05), transparent 70%),
+    radial-gradient(40% 22% at 5% 92%, rgba(183, 198, 214, .4), transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7F5F1 50%, #FFFFFF 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .04), 0 40px 80px -50px rgba(30, 42, 68, .35);
+}
+#main#main#main#main#main#main #features .features-intro,
+#main#main#main#main#main#main #features .feature-row {
+  background: transparent !important;
+  box-shadow: none !important;
+  width: min(1180px, calc(100% - 48px)) !important;
+}
+#main#main#main#main#main#main #features .features-intro { padding-top: 120px; }
+#main#main#main#main#main#main #features .section-title-lg {
+  font-size: clamp(38px, 5.4vw, 72px);
+  font-weight: 600; letter-spacing: -.045em; line-height: 1;
+  background: linear-gradient(180deg, var(--m-ink) 45%, #3A4A6E 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--m-ink);
+  padding-bottom: .06em;
+}
+#main#main#main#main#main#main #features .section-title-md {
+  letter-spacing: -.035em;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.05;
+}
+/* telefoons: zachte gloed eronder + lichte rand */
+#main#main#main#main#main#main #features .mockup-wrapper { position: relative; }
+#main#main#main#main#main#main #features .mockup-wrapper::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; top: 50%; width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(183, 198, 214, .55) 0%, rgba(239, 234, 224, .5) 40%, transparent 66%);
+  filter: blur(10px);
+}
+#main#main#main#main#main#main #features .feature-device {
+  box-shadow:
+    0 2px 4px rgba(30, 42, 68, .1),
+    0 50px 90px -40px rgba(30, 42, 68, .5) !important;
+}
+
+@media (max-width: 768px) {
+  #main#main#main#main#main#main #features#features#features {
+    width: calc(100% - 16px) !important;
+    margin: 16px auto !important;
+    border-radius: 32px !important;
+    padding: 40px 0 28px !important;
+    background:
+      radial-gradient(80% 40% at 90% 0%, rgba(183, 198, 214, .5), transparent 70%),
+      radial-gradient(70% 40% at 0% 100%, rgba(239, 234, 224, .95), transparent 70%),
+      linear-gradient(180deg, #FFFFFF, #F7F5F1) !important;
+  }
+  #main#main#main#main#main#main #features .features-intro { padding: 0 20px !important; width: auto !important; }
+  #main#main#main#main#main#main #features .cf-features-track .feature-row { width: 100% !important; }
+}
+
+/* ---------- 9. Built for couples like you ---------- */
+#main#main#main#main#main#main #testimonials.cf-tst {
+  position: relative; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(60% 60% at 100% 0%, rgba(183, 198, 214, .55), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgba(239, 234, 224, .9), transparent 70%),
+    linear-gradient(180deg, #EDF1F6, var(--m-softblue)) !important;
+  border: 1px solid rgba(255, 255, 255, .8) !important;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 30px 70px -40px rgba(30, 42, 68, .35) !important;
+  border-radius: 40px !important;
+}
+#main#main#main#main#main#main #testimonials .cf-quote {
+  background: rgba(255, 255, 255, .78) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, .9) !important;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 20px 44px -26px rgba(30, 42, 68, .35) !important;
+  border-radius: 24px !important;
+  overflow: hidden;
+  transition: transform .35s var(--m-ease), box-shadow .35s ease;
+}
+#main#main#main#main#main#main #testimonials .cf-quote:hover {
+  box-shadow: 0 0 0 1px rgba(91, 30, 45, .12), 0 32px 60px -28px rgba(30, 42, 68, .45) !important;
+}
+@media (max-width: 520px) {
+  #main#main#main#main#main#main #testimonials.cf-tst { width: calc(100% - 16px) !important; border-radius: 32px !important; }
+}
+
+/* ---------- 10. Pricing ---------- */
+#main#main#main#main#main#main #cf-pricing .cf-founding {
+  background: rgba(255, 255, 255, .75);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .06), 0 14px 34px -20px rgba(30, 42, 68, .4);
+}
+#main#main#main#main#main#main #cf-pricing .cf-toggle {
+  background: rgba(30, 42, 68, .06);
+  box-shadow: inset 0 0 0 1px rgba(30, 42, 68, .05);
+}
+#main#main#main#main#main#main #cf-pricing .cf-plan {
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .06), 0 24px 50px -30px rgba(30, 42, 68, .35);
+  overflow: visible;
+}
+/* "Our pick": verlooprand burgundy → blauw met gloed */
+#main#main#main#main#main#main #cf-pricing .cf-plan--pop {
+  border: 1.5px solid transparent !important;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(150deg, var(--m-burgundy-2), var(--m-burgundy) 40%, var(--m-dusty) 100%) border-box !important;
+  box-shadow:
+    0 0 0 6px rgba(91, 30, 45, .05),
+    0 30px 70px -30px rgba(91, 30, 45, .55),
+    0 0 80px -30px rgba(122, 143, 174, .7) !important;
+}
+#main#main#main#main#main#main #cf-pricing .cf-plan--soon {
+  background: rgba(255, 255, 255, .4);
+  border: 1px dashed rgba(30, 42, 68, .16);
+  box-shadow: none;
+}
+#main#main#main#main#main#main #cf-pricing .cf-amount__num { letter-spacing: -.045em; }
+
+/* ---------- 11. Our Story ---------- */
+#main#main#main#main#main#main #story .cf-story__card {
+  background: rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 40px 80px -50px rgba(30, 42, 68, .45);
+  border-radius: 40px;
+}
+#main#main#main#main#main#main #story .cf-story__photo img { transition: transform .8s var(--m-ease); }
+#main#main#main#main#main#main #story .cf-story__photo:hover img { transform: scale(1.03); }
+#main#main#main#main#main#main #story .cf-story__photo--hero,
+#main#main#main#main#main#main #story .cf-story__photo--side {
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .06), 0 30px 60px -30px rgba(30, 42, 68, .5);
+}
+#main#main#main#main#main#main #story .cf-founder {
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 20px 44px -28px rgba(30, 42, 68, .35);
+  overflow: hidden;
+}
+#main#main#main#main#main#main #story .cf-belief {
+  background: rgba(255, 255, 255, .75);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 20px 44px -28px rgba(30, 42, 68, .35);
+  overflow: hidden;
+  transition: transform .35s var(--m-ease), box-shadow .35s ease;
+}
+#main#main#main#main#main#main #story .cf-belief:hover {
+  box-shadow: 0 0 0 1px rgba(91, 30, 45, .12), 0 30px 56px -26px rgba(30, 42, 68, .45);
+}
+#main#main#main#main#main#main #story .cf-belief__icon {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(30, 42, 68, .06), 0 6px 16px -8px rgba(30, 42, 68, .35);
+}
+/* bordeaux statement-blok: gloed, raster en lichtrand */
+#main#main#main#main#main#main #story .cf-vision {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 40px;
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgba(183, 198, 214, .30), transparent 60%),
+    radial-gradient(40% 60% at 100% 100%, rgba(30, 42, 68, .55), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, rgba(30, 42, 68, .4), transparent 70%),
+    linear-gradient(180deg, var(--m-burgundy-2), var(--m-burgundy) 60%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 40px 80px -40px rgba(91, 30, 45, .7);
+  padding-top: 72px; padding-bottom: 72px;
+}
+#main#main#main#main#main#main #story .cf-vision h3 {
+  font-size: clamp(30px, 3.8vw, 52px);
+  letter-spacing: -.04em; line-height: 1.04;
+}
+#main#main#main#main#main#main #story .cf-vision__cta {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 14px 34px -12px rgba(0, 0, 0, .45), 0 0 40px -6px rgba(243, 239, 230, .35);
+  transition: transform .25s var(--m-ease), box-shadow .25s ease;
+}
+#main#main#main#main#main#main #story .cf-vision__cta:hover { transform: translateY(-2px); }
+
+/* ---------- 12. FAQ ---------- */
+#main#main#main#main#main#main #faq.cf-faq {
+  background: rgba(255, 255, 255, .8) !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .9) !important;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 40px 80px -50px rgba(30, 42, 68, .45) !important;
+  border-radius: 40px !important;
+}
+#main#main#main#main#main#main #faq .cf-faq__tabs {
+  background: rgba(30, 42, 68, .05);
+  box-shadow: inset 0 0 0 1px rgba(30, 42, 68, .05);
+}
+#main#main#main#main#main#main #faq .cf-faq__item { transition: background .25s ease; border-radius: 16px; }
+@media (min-width: 769px) {
+  #main#main#main#main#main#main #faq .cf-faq__contact {
+    background:
+      radial-gradient(80% 120% at 100% 0%, rgba(183, 198, 214, .55), transparent 70%),
+      var(--m-softblue);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 0 0 1px rgba(30, 42, 68, .05);
+  }
+}
+
+/* ---------- 13. Aanmelden ---------- */
+#main#main#main#main#main#main #cta.cf-signup {
+  border-radius: 40px !important;
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .8) !important;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 40px 80px -50px rgba(30, 42, 68, .45) !important;
+}
+#main#main#main#main#main#main #cta .cf-join__card {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(160deg, rgba(91, 30, 45, .35), rgba(183, 198, 214, .7) 50%, rgba(255, 255, 255, .9)) border-box;
+  box-shadow: 0 40px 80px -36px rgba(30, 42, 68, .5), 0 0 60px -30px rgba(91, 30, 45, .35);
+}
+#main#main#main#main#main#main #cta .cf-join__card input[type="email"],
+#main#main#main#main#main#main #cta .cf-join__card input[type="text"] {
+  transition: box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+#main#main#main#main#main#main #cta .cf-join__card input[type="email"]:focus,
+#main#main#main#main#main#main #cta .cf-join__card input[type="text"]:focus {
+  border-color: var(--m-dusty);
+  box-shadow: 0 0 0 4px rgba(122, 143, 174, .22);
+  background: #fff;
+}
+#main#main#main#main#main#main #cta .cf-join__perk {
+  transition: transform .3s var(--m-ease), box-shadow .3s ease;
+}
+#main#main#main#main#main#main #cta .cf-join__perk:hover { transform: translateX(4px); }
+#main#main#main#main#main#main #cta .cf-join__perk--gift {
+  background:
+    radial-gradient(80% 140% at 100% 0%, rgba(183, 198, 214, .35), transparent 60%),
+    linear-gradient(180deg, var(--m-burgundy-2), var(--m-burgundy)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 20px 40px -22px rgba(91, 30, 45, .7);
+}
+@media (max-width: 520px) {
+  #main#main#main#main#main#main #cta.cf-signup,
+  #main#main#main#main#main#main #faq.cf-faq { width: calc(100% - 16px) !important; border-radius: 32px !important; }
+}
+
+/* ---------- 14. Footer ---------- */
+html body footer.cf-footer.cf-footer {
+  position: relative; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgba(124, 44, 58, .35), transparent 70%),
+    radial-gradient(40% 70% at 0% 100%, rgba(122, 143, 174, .22), transparent 70%),
+    linear-gradient(180deg, var(--m-ink), var(--m-night)) !important;
+  box-shadow: inset 0 1px 0 rgba(183, 198, 214, .2);
+}
+html body footer.cf-footer.cf-footer .cf-footer__social a {
+  transition: transform .25s var(--m-ease), box-shadow .25s ease, background .25s ease;
+}
+html body footer.cf-footer.cf-footer .cf-footer__social a:hover { box-shadow: 0 0 24px -4px rgba(183, 198, 214, .7); }
+
+/* ---------- 15. Animaties bij scrollen (alleen met modern.js) ---------- */
+html.m-js .m-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(8px);
+  transition: opacity .9s var(--m-ease), transform .9s var(--m-ease), filter .9s var(--m-ease);
+  transition-delay: var(--m-delay, 0s);
+}
+html.m-js .m-reveal.m-in { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.m-js .m-reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  #main#main#main#main#main#main .cf-hero .cf-stage::after,
+  #main#main#main#main#main#main .cf-hero .cf-hero__launch i { animation: none; }
+  .m-spot { display: none; }
+}
+
+/* ---------- 16. Levendig: bewegende kleurwolken, kleurverloop, voortgangsbalk, kantelen ---------- */
+
+/* kleurwolken die langzaam bewegen (modern.js zet <span class="m-blobs"> in een sectie) */
+.m-blobs {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  overflow: hidden; border-radius: inherit;
+}
+.m-blobs .m-blob {
+  position: absolute !important; display: block !important; border-radius: 50% !important;
+  aspect-ratio: 1; height: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+  opacity: .9; box-shadow: none !important;
+  animation: m-drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.m-blobs .m-blob:nth-child(1) { width: 44%; left: 52%; top: -10%; background: radial-gradient(closest-side, rgba(183, 198, 214, .85), transparent); }
+.m-blobs .m-blob:nth-child(2) { width: 30%; left: 70%; top: 45%; background: radial-gradient(closest-side, rgba(124, 44, 58, .22), transparent); animation-duration: 28s; animation-delay: -8s; }
+.m-blobs .m-blob:nth-child(3) { width: 38%; left: -12%; top: 40%; background: radial-gradient(closest-side, rgba(239, 234, 224, 1), transparent); animation-duration: 32s; animation-delay: -4s; }
+.m-blobs .m-blob:nth-child(4) { width: 26%; left: 25%; top: -20%; background: radial-gradient(closest-side, rgba(230, 236, 242, 1), transparent); animation-duration: 36s; animation-delay: -12s; }
+/* in hoge secties (Features) de wolken over de hoogte verdelen */
+.m-blobs--tall .m-blob { width: 50% !important; }
+.m-blobs--tall .m-blob:nth-child(1) { top: 2%; }
+.m-blobs--tall .m-blob:nth-child(2) { top: 30%; left: -10%; background: radial-gradient(closest-side, rgba(183, 198, 214, .7), transparent); }
+.m-blobs--tall .m-blob:nth-child(3) { top: 55%; left: 60%; background: radial-gradient(closest-side, rgba(124, 44, 58, .12), transparent); }
+.m-blobs--tall .m-blob:nth-child(4) { top: 80%; left: 5%; background: radial-gradient(closest-side, rgba(239, 234, 224, 1), transparent); }
+/* op bordeaux */
+.m-blobs--warm .m-blob { opacity: .75; }
+.m-blobs--warm .m-blob:nth-child(1) { background: radial-gradient(closest-side, rgba(183, 198, 214, .55), transparent); left: 30%; top: -35%; width: 50%; }
+.m-blobs--warm .m-blob:nth-child(2) { background: radial-gradient(closest-side, rgba(30, 42, 68, .7), transparent); left: 72%; top: 40%; }
+.m-blobs--warm .m-blob:nth-child(3) { background: radial-gradient(closest-side, rgba(124, 44, 58, 1), transparent); left: -10%; top: 30%; }
+.m-blobs--warm .m-blob:nth-child(4) { background: radial-gradient(closest-side, rgba(183, 198, 214, .3), transparent); left: 60%; top: 70%; }
+@keyframes m-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(-10%, 8%) scale(1.12); }
+  66%  { transform: translate(8%, -6%) scale(.92); }
+  100% { transform: translate(-4%, -10%) scale(1.05); }
+}
+#main#main#main#main#main#main #features#features#features,
+#main#main#main#main#main#main #story .cf-vision,
+#main#main#main#main#main#main #cta.cf-signup,
+#main#main#main#main#main#main #testimonials.cf-tst { isolation: isolate; }
+
+/* bewegend kleurverloop op één woord (modern.js zet het woord in <span class="m-grad">, tekst blijft gelijk) */
+.m-grad {
+  background: linear-gradient(90deg, #5B1E2D 0%, #7C2C3A 25%, #7A8FAE 50%, #7C2C3A 75%, #5B1E2D 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: #5B1E2D;
+  animation: m-flow 7s ease-in-out infinite;
+  padding-bottom: .08em;
+}
+#main#main#main#main#main#main #story .cf-vision h3 span {
+  background: linear-gradient(90deg, #B7C6D6 0%, #F3EFE6 40%, #B7C6D6 70%, #E6ECF2 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: m-flow 7s ease-in-out infinite;
+}
+@keyframes m-flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* dunne voortgangsbalk bovenaan */
+.m-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 300; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, #5B1E2D, #7C2C3A 40%, #7A8FAE 80%, #B7C6D6);
+  box-shadow: 0 0 12px rgba(124, 44, 58, .45);
+}
+
+/* kaarten kantelen licht mee met de muis (alleen op computer) */
+.m-tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)) !important;
+  transition: transform .5s var(--m-ease), box-shadow .35s ease !important;
+}
+.m-tilt:hover { --ty: -6px; transition: transform .15s ease-out, box-shadow .35s ease !important; }
+
+/* draaiende lichtrand om "Our pick" en het aanmeldformulier */
+@property --m-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+#main#main#main#main#main#main #cf-pricing .cf-plan--pop {
+  border: 2px solid transparent !important;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--m-angle), #5B1E2D, #7C2C3A, #B7C6D6, #7A8FAE, #5B1E2D) border-box !important;
+  animation: m-rotate 6s linear infinite;
+}
+#main#main#main#main#main#main #cta .cf-join__card {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--m-angle), rgba(91, 30, 45, .7), rgba(183, 198, 214, .9), rgba(255, 255, 255, .9), rgba(122, 143, 174, .8), rgba(91, 30, 45, .7)) border-box;
+  animation: m-rotate 9s linear infinite;
+}
+@keyframes m-rotate { to { --m-angle: 360deg; } }
+
+/* labels: stipje ademt */
+#main#main#main#main#main#main .cf-label::before { animation: m-pulse 2.6s ease-in-out infinite; }
+
+/* knoppen: kleurverloop schuift bij hover */
+#main#main#main#main#main#main .cf-btn--primary,
+#main#main#main#main#main#main .cf-signup__btn {
+  background-size: 100% 200% !important;
+  background-image: linear-gradient(180deg, #7C2C3A 0%, #5B1E2D 50%, #7C2C3A 100%) !important;
+  transition: background-position .5s var(--m-ease), transform .25s var(--m-ease), box-shadow .25s ease !important;
+}
+#main#main#main#main#main#main .cf-btn--primary:hover,
+#main#main#main#main#main#main .cf-signup__btn:hover { background-position: 0 100% !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-blobs .m-blob, .m-grad, #main#main#main#main#main#main #story .cf-vision h3 span,
+  #main#main#main#main#main#main #cf-pricing .cf-plan--pop,
+  #main#main#main#main#main#main #cta .cf-join__card,
+  #main#main#main#main#main#main .cf-label::before { animation: none !important; }
+  .m-progress { display: none; }
+}
+
+/* ---------- 17. Pricing: eigen paneel, nette kaarten ---------- */
+#main#main#main#main#main#main #cf-pricing.cf-price {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: min(1200px, calc(100% - 32px)) !important;
+  padding: 72px 48px 48px !important;
+  border-radius: 40px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFAF7 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .05), 0 40px 80px -50px rgba(30, 42, 68, .35);
+}
+/* aanbieding: pil met verlooprand */
+#main#main#main#main#main#main #cf-pricing .cf-founding {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg, rgba(91, 30, 45, .45), rgba(183, 198, 214, .9), rgba(91, 30, 45, .45)) border-box !important;
+  box-shadow: 0 10px 30px -18px rgba(91, 30, 45, .45);
+}
+/* maand/jaar-schakelaar */
+#main#main#main#main#main#main #cf-pricing .cf-toggle {
+  background: rgba(30, 42, 68, .05);
+  box-shadow: inset 0 0 0 1px rgba(30, 42, 68, .06);
+}
+#main#main#main#main#main#main #cf-pricing .cf-toggle__thumb {
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .06), 0 6px 16px -6px rgba(30, 42, 68, .35);
+}
+#main#main#main#main#main#main #cf-pricing .cf-save {
+  background: linear-gradient(90deg, #7C2C3A, #5B1E2D); color: var(--m-ivory);
+}
+#main#main#main#main#main#main #cf-pricing .cf-currency select {
+  border-radius: 999px; background-color: #fff;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .1);
+}
+
+/* kaarten */
+#main#main#main#main#main#main #cf-pricing .cf-plans { gap: 20px; align-items: stretch; }
+#main#main#main#main#main#main #cf-pricing .cf-plan {
+  background: #fff;
+  border: 1px solid rgba(30, 42, 68, .08);
+  border-radius: 28px;
+  padding: 28px 28px 24px;
+  margin: 0;
+  box-shadow: 0 1px 2px rgba(30, 42, 68, .04), 0 24px 50px -34px rgba(30, 42, 68, .4);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: transform .35s var(--m-ease), box-shadow .35s ease, border-color .35s ease;
+}
+#main#main#main#main#main#main #cf-pricing .cf-plan h3 { font-size: 22px; letter-spacing: -.03em; }
+#main#main#main#main#main#main #cf-pricing .cf-amount__num { font-size: 48px; font-weight: 700; letter-spacing: -.05em; }
+/* lijstje met een dunne lijn erboven */
+#main#main#main#main#main#main #cf-pricing .cf-list {
+  border-top: 1px solid rgba(30, 42, 68, .08);
+  padding-top: 16px; gap: 9px;
+}
+#main#main#main#main#main#main #cf-pricing .cf-list li::before {
+  content: ""; width: 18px; height: 18px; margin-top: 1px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B1E2D' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat,
+    var(--m-softblue);
+}
+#main#main#main#main#main#main #cf-pricing .cf-plan--pop .cf-list li::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EFE6' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat,
+    linear-gradient(180deg, #7C2C3A, #5B1E2D);
+}
+/* Basic: rustige omlijnde knop; Premium houdt de gevulde knop */
+#main#main#main#main#main#main #cf-pricing .cf-plan:not(.cf-plan--pop):not(.cf-plan--soon) .cf-plan__cta {
+  background: #fff !important; color: var(--m-ink) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(30, 42, 68, .16) !important;
+}
+#main#main#main#main#main#main #cf-pricing .cf-plan:not(.cf-plan--pop):not(.cf-plan--soon) .cf-plan__cta:hover {
+  box-shadow: inset 0 0 0 1.5px var(--m-ink) !important; transform: translateY(-1px);
+}
+/* actieve kaart (standaard Premium): tilt omhoog met gloed */
+@media (min-width: 521px) {
+  #main#main#main#main#main#main #cf-pricing .cf-plan.is-active {
+    transform: translateY(-8px);
+    box-shadow: 0 0 0 1px rgba(91, 30, 45, .12), 0 40px 70px -34px rgba(91, 30, 45, .5), 0 0 70px -30px rgba(122, 143, 174, .7);
+  }
+}
+/* Premium: zachte bordeaux gloed bovenin de kaart */
+#main#main#main#main#main#main #cf-pricing .cf-plan--pop {
+  background:
+    radial-gradient(120% 50% at 50% 0%, rgba(124, 44, 58, .07), transparent 70%) padding-box,
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--m-angle), #5B1E2D, #7C2C3A, #B7C6D6, #7A8FAE, #5B1E2D) border-box !important;
+}
+#main#main#main#main#main#main #cf-pricing .cf-plan--pop .cf-tag {
+  background: linear-gradient(90deg, #7C2C3A, #5B1E2D) !important;
+  box-shadow: 0 8px 20px -8px rgba(91, 30, 45, .7);
+  letter-spacing: .01em;
+}
+/* Elite (coming soon): rustig glas */
+#main#main#main#main#main#main #cf-pricing .cf-plan.cf-plan--soon {
+  background: rgba(255, 255, 255, .45);
+  border: 1px dashed rgba(30, 42, 68, .18);
+  outline: 0;
+  box-shadow: none;
+}
+#main#main#main#main#main#main #cf-pricing .cf-price__fine { color: var(--m-label); opacity: .85; }
+
+@media (max-width: 900px) {
+  #main#main#main#main#main#main #cf-pricing.cf-price { width: calc(100% - 16px) !important; padding: 48px 20px 32px !important; border-radius: 32px; }
+}
+
+/* ---------- 18. Story: netter, zonder meelopende foto ---------- */
+#main#main#main#main#main#main #story .cf-story__card { padding: 56px; }
+#main#main#main#main#main#main #story .cf-story__photo--hero {
+  border-radius: 32px;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .06), 0 40px 80px -40px rgba(30, 42, 68, .5);
+}
+/* route als chips */
+#main#main#main#main#main#main #story .cf-story__route {
+  border-top: 0; padding-top: 0; margin-top: 22px; gap: 8px 6px; align-items: center;
+}
+#main#main#main#main#main#main #story .cf-story__route li { display: inline-flex; align-items: center; }
+#main#main#main#main#main#main #story .cf-story__route li:not(:last-child)::after { margin-left: 6px; color: var(--m-powder); }
+#main#main#main#main#main#main #story .cf-story__route a {
+  display: inline-block; margin: 0; padding: 6px 12px;
+  border-radius: 999px; border: 1px solid rgba(30, 42, 68, .08);
+  background: #fff; color: var(--m-ink); font-size: 13px;
+  box-shadow: 0 4px 12px -8px rgba(30, 42, 68, .35);
+  transition: transform .25s var(--m-ease), border-color .25s ease, color .25s ease;
+}
+#main#main#main#main#main#main #story .cf-story__route a:hover,
+#main#main#main#main#main#main #story .cf-story__route a:focus-visible {
+  border-color: rgba(91, 30, 45, .35); color: var(--m-burgundy); transform: translateY(-1px);
+}
+#main#main#main#main#main#main #story .cf-story__route li:last-child a {
+  background: linear-gradient(90deg, #7C2C3A, #5B1E2D); color: var(--m-ivory); border-color: transparent;
+}
+
+/* verhaallijn: lijn door het midden die volloopt, momenten verspringend links en rechts */
+#main#main#main#main#main#main #story .cf-story__body {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr;
+  column-gap: 80px; row-gap: 18px; align-items: start;
+  padding: 8px 0 8px;
+}
+#main#main#main#main#main#main #story .cf-timeline { display: contents; counter-reset: m; }
+#main#main#main#main#main#main #story .cf-timeline::before { display: none; }
+/* de lijn (grijs) en het gevulde deel (bordeaux → blauw), --sp zet modern.js */
+#main#main#main#main#main#main #story .cf-story__body::before,
+#main#main#main#main#main#main #story .cf-story__body::after {
+  content: ""; position: absolute; left: 50%; top: 0; width: 3px; margin-left: -1.5px;
+  border-radius: 3px; pointer-events: none; z-index: 0;
+}
+#main#main#main#main#main#main #story .cf-story__body::before { bottom: 0; background: rgba(30, 42, 68, .08); }
+#main#main#main#main#main#main #story .cf-story__body::after {
+  height: calc(var(--sp, 1) * 100%);
+  background: linear-gradient(180deg, #B7C6D6, #7A8FAE 35%, #7C2C3A 75%, #5B1E2D);
+  box-shadow: 0 0 14px rgba(124, 44, 58, .35);
+  transition: height .2s linear;
+}
+
+#main#main#main#main#main#main #story .cf-moment {
+  counter-increment: m;
+  position: relative; z-index: 1;
+  grid-column: 1;
+  padding: 22px 24px 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #FFFFFF, #FAF8F5);
+  border: 1px solid rgba(30, 42, 68, .07);
+  box-shadow: 0 1px 2px rgba(30, 42, 68, .03), 0 18px 40px -30px rgba(30, 42, 68, .4);
+  transition: transform .35s var(--m-ease), box-shadow .35s ease;
+}
+#main#main#main#main#main#main #story .cf-moment:nth-child(even) { grid-column: 2; }
+#main#main#main#main#main#main #story .cf-moment:nth-child(1) { grid-row: 1 / span 2; }
+#main#main#main#main#main#main #story .cf-moment:nth-child(2) { grid-row: 2 / span 2; }
+#main#main#main#main#main#main #story .cf-moment:nth-child(3) { grid-row: 3 / span 2; }
+#main#main#main#main#main#main #story .cf-moment:nth-child(4) { grid-row: 4 / span 2; }
+#main#main#main#main#main#main #story .cf-moment:nth-child(5) { grid-row: 5 / span 2; }
+#main#main#main#main#main#main #story .cf-moment:nth-child(6) { grid-row: 6 / span 2; }
+#main#main#main#main#main#main #story .cf-moment:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px rgba(91, 30, 45, .1), 0 26px 50px -30px rgba(30, 42, 68, .5);
+}
+/* nummer bovenin de kaart */
+#main#main#main#main#main#main #story .cf-moment::before {
+  content: counter(m, decimal-leading-zero);
+  position: static; display: inline-block;
+  width: auto; height: auto; border-radius: 999px;
+  padding: 4px 10px; margin-bottom: 12px;
+  background: rgba(91, 30, 45, .07); color: var(--m-burgundy);
+  box-shadow: none;
+  font: 700 12px/1.2 var(--cf-display, "Plus Jakarta Sans", sans-serif);
+  letter-spacing: .04em;
+}
+/* stip op de lijn */
+#main#main#main#main#main#main #story .cf-moment::after {
+  content: ""; position: absolute; top: 26px; right: -49px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; box-shadow: inset 0 0 0 3px #B7C6D6, 0 0 0 6px var(--m-bg);
+  transition: background .4s ease, box-shadow .4s ease;
+}
+#main#main#main#main#main#main #story .cf-moment:nth-child(even)::after { right: auto; left: -49px; }
+#main#main#main#main#main#main #story .cf-moment.m-reached::after {
+  background: var(--m-burgundy);
+  box-shadow: inset 0 0 0 3px #fff, 0 0 0 4px rgba(91, 30, 45, .25), 0 0 18px rgba(124, 44, 58, .6);
+}
+/* plaatsnaam met een speldje, in de kaart */
+#main#main#main#main#main#main #story .cf-moment__label,
+#main#main#main#main#main#main #story .cf-moment:nth-child(even) .cf-moment__label {
+  position: static; width: auto; display: flex; align-items: center; gap: 6px;
+  margin: 0 0 8px; padding: 0; background: none; border-radius: 0;
+  font: 600 13px/1.3 var(--cf-body); letter-spacing: .01em; text-align: left;
+  color: var(--m-burgundy);
+}
+#main#main#main#main#main#main #story .cf-moment__label::before {
+  content: ""; width: 14px; height: 14px; flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#main#main#main#main#main#main #story .cf-moment h3 { font-size: 21px; letter-spacing: -.025em; }
+#main#main#main#main#main#main #story .cf-moment p { font-size: 15px; line-height: 1.6; }
+
+/* nu: Lisbon in bordeaux */
+#main#main#main#main#main#main #story .cf-moment--now {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(183, 198, 214, .28), transparent 60%),
+    linear-gradient(180deg, #7C2C3A, #5B1E2D);
+  border-color: transparent;
+  box-shadow: 0 24px 50px -26px rgba(91, 30, 45, .7);
+}
+#main#main#main#main#main#main #story .cf-moment--now::before { background: rgba(243, 239, 230, .16); color: var(--m-ivory); }
+#main#main#main#main#main#main #story .cf-moment--now .cf-moment__label,
+#main#main#main#main#main#main #story .cf-moment--now:nth-child(even) .cf-moment__label { color: var(--m-powder); }
+#main#main#main#main#main#main #story .cf-moment--now h3 { color: var(--m-ivory); }
+#main#main#main#main#main#main #story .cf-moment--now p { color: rgba(243, 239, 230, .82); }
+
+/* de foto: vast, links naast het laatste moment */
+#main#main#main#main#main#main #story .cf-story__photo--side {
+  position: relative !important; top: auto !important;
+  grid-column: 1; grid-row: 7 / span 2;
+  aspect-ratio: 4 / 3; z-index: 1; height: auto; min-height: 0;
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .06), 0 30px 60px -36px rgba(30, 42, 68, .5);
+}
+#main#main#main#main#main#main #story .cf-story__photo--side img { position: absolute; inset: 0; object-position: center 72%; }
+
+/* oprichters: foto met verloopring */
+#main#main#main#main#main#main #story .cf-founder .cf-story__photo--founder {
+  padding: 3px;
+  background: linear-gradient(135deg, #7C2C3A, #B7C6D6);
+  box-shadow: 0 10px 24px -12px rgba(91, 30, 45, .55);
+}
+#main#main#main#main#main#main #story .cf-founder .cf-story__photo--founder img { border-radius: 50%; border: 3px solid #fff; }
+#main#main#main#main#main#main #story .cf-belief__icon {
+  background: linear-gradient(180deg, #FFFFFF, #F3EFE6);
+}
+
+@media (max-width: 900px) {
+  #main#main#main#main#main#main #story .cf-story__card { padding: 32px 20px; }
+  #main#main#main#main#main#main #story .cf-story__body { grid-template-columns: 1fr; padding-left: 36px; row-gap: 14px; }
+  #main#main#main#main#main#main #story .cf-story__body::before, #main#main#main#main#main#main #story .cf-story__body::after { left: 11px; }
+  #main#main#main#main#main#main #story .cf-moment, #main#main#main#main#main#main #story .cf-moment:nth-child(even) { grid-column: 1; grid-row: auto !important; }
+  #main#main#main#main#main#main #story .cf-moment { padding: 20px; }
+  #main#main#main#main#main#main #story .cf-moment::after, #main#main#main#main#main#main #story .cf-moment:nth-child(even)::after { left: -34px; right: auto; top: 24px; width: 16px; height: 16px; }
+  #main#main#main#main#main#main #story .cf-story__photo--side { grid-column: 1; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main#main#main#main#main#main #story .cf-moment:hover { transform: none; }
+}
+@media (max-width: 960px) {
+  #main#main#main#main#main#main #cf-pricing .cf-plans { background: transparent !important; box-shadow: none !important; }
+}
+@media (max-width: 520px) {
+  /* in het veegbare rijtje wordt een grote schaduw afgeknipt: daar een kleine */
+  #main#main#main#main#main#main #cf-pricing .cf-plan.cf-plan { box-shadow: 0 1px 2px rgba(30, 42, 68, .05) !important; }
+}
+
+/* ---------- 19. Pricing breed: alles in één scherm op desktop ---------- */
+@media (min-width: 961px) {
+  #main#main#main#main#main#main #cf-pricing.cf-price {
+    width: min(1400px, calc(100% - 32px)) !important;
+    padding: 40px 48px 22px !important;
+  }
+  /* bovenste rij: titel links, aanbieding + schakelaar rechts */
+  #main#main#main#main#main#main #cf-pricing .cf-price__fit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    column-gap: 48px;
+    align-items: end;
+    text-align: left;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-price__fit > .cf-label { grid-column: 1; grid-row: 1; margin: 0 0 12px; justify-self: start; }
+  #main#main#main#main#main#main #cf-pricing .cf-price__title {
+    grid-column: 1; grid-row: 2; margin: 0; text-align: left;
+    font-size: clamp(34px, 3.4vw, 52px);
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-price__lead {
+    grid-column: 1; grid-row: 3; margin: 10px 0 0; max-width: 54ch; text-align: left;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-founding-wrap {
+    grid-column: 2; grid-row: 1 / 3; align-self: end; justify-self: end;
+    margin: 0; text-align: left; position: relative;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-founding { margin: 0; text-align: left; }
+  #main#main#main#main#main#main #cf-pricing .cf-founding__details {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; margin: 0; width: 100%;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-price__controls {
+    grid-column: 2; grid-row: 3; justify-content: flex-end; margin: 14px 0 0;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-plans {
+    grid-column: 1 / -1; grid-row: 4;
+    margin-top: 30px; padding: 10px 0 0;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-plan { padding: 26px 30px 22px; }
+  #main#main#main#main#main#main #cf-pricing .cf-list { gap: 7px; padding-top: 14px; }
+  #main#main#main#main#main#main #cf-pricing .cf-price__fine { margin: 18px auto 0; max-width: 90ch; }
+}
+
+/* ---------- 20. Pricing rechtsboven: aanbieding en knoppen even breed en strak uitgelijnd ---------- */
+@media (min-width: 961px) {
+  #main#main#main#main#main#main #cf-pricing .cf-founding-wrap { justify-self: stretch; width: 100%; }
+  #main#main#main#main#main#main #cf-pricing .cf-founding {
+    display: flex; width: 100%; align-items: center; gap: 14px;
+    padding: 14px 14px 14px 16px !important;
+    border-radius: 20px !important;
+    background:
+      linear-gradient(rgba(255, 255, 255, .9), rgba(255, 255, 255, .9)) padding-box,
+      linear-gradient(90deg, rgba(91, 30, 45, .35), rgba(183, 198, 214, .8)) border-box !important;
+    box-shadow: 0 12px 30px -20px rgba(91, 30, 45, .45);
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-founding p { flex: 1; font-size: 14px; line-height: 1.45; }
+  #main#main#main#main#main#main #cf-pricing .cf-price__controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; margin: 12px 0 0;
+  }
+  /* maand/jaar: vult de breedte, even hoog als de valutaknop */
+  #main#main#main#main#main#main #cf-pricing .cf-price__controls .cf-toggle {
+    flex: 1; height: 48px; padding: 4px; margin: 0;
+    background: rgba(30, 42, 68, .05);
+    border-radius: 999px;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-toggle button { min-width: 0; height: 40px; padding: 0 14px; font-size: 15px; }
+  #main#main#main#main#main#main #cf-pricing .cf-toggle__thumb { top: 4px; bottom: 4px; }
+  /* valuta: één nette pil met label en keuzelijst */
+  #main#main#main#main#main#main #cf-pricing .cf-price__controls .cf-currency {
+    flex: none; display: inline-flex; align-items: center; gap: 2px;
+    height: 48px; margin: 0; padding: 0 4px 0 16px;
+    border-radius: 999px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(30, 42, 68, .1), 0 6px 16px -10px rgba(30, 42, 68, .3);
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-price__controls .cf-currency > span {
+    position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: nowrap;
+    font-size: 13px; color: var(--m-label); margin: 0;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-price__controls .cf-currency select {
+    height: 40px; padding: 0 30px 0 10px; border: 0;
+    background-color: transparent; box-shadow: none !important;
+    font-weight: 600; color: var(--m-ink); border-radius: 999px; cursor: pointer;
+  }
+  #main#main#main#main#main#main #cf-pricing .cf-price__controls .cf-currency select:hover { background-color: rgba(30, 42, 68, .05); }
+}
+
+/* ---------- 21. Oprichters: schoon glas in plaats van ringen ---------- */
+#main#main#main#main#main#main #story .cf-founders__grid { position: relative; isolation: isolate; }
+#main#main#main#main#main#main #story .cf-founders__grid::before {
+  content: ""; position: absolute; inset: -40px -20px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(35% 60% at 20% 50%, rgba(183, 198, 214, .55), transparent 70%),
+    radial-gradient(30% 60% at 80% 50%, rgba(124, 44, 58, .12), transparent 70%);
+}
+#main#main#main#main#main#main #story .cf-founder {
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(30, 42, 68, .04), 0 24px 50px -30px rgba(30, 42, 68, .35);
+  border-radius: 28px;
+  align-items: center;
+}
+#main#main#main#main#main#main #story .cf-founder .cf-story__photo--founder {
+  width: 104px; height: 104px; flex: none;
+  padding: 5px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, .6);
+  border: 1px solid rgba(255, 255, 255, .95);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 #fff, 0 14px 30px -16px rgba(30, 42, 68, .45);
+}
+#main#main#main#main#main#main #story .cf-founder .cf-story__photo--founder img {
+  border: 0; border-radius: 21px;
+  width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
+}
+#main#main#main#main#main#main #story .cf-founder h4 { letter-spacing: -.03em; }
+@media (max-width: 768px) {
+  #main#main#main#main#main#main #story .cf-founder .cf-story__photo--founder { width: 72px; height: 72px; padding: 4px; border-radius: 20px; }
+  #main#main#main#main#main#main #story .cf-founder .cf-story__photo--founder img { border-radius: 16px; }
+}
+
+/* ---------- 22. Via het menu: elke sectie in één oogopslag ---------- */
+@media (min-width: 901px) {
+  /* FAQ: precies één scherm onder de header, vragen verdelen de ruimte */
+  #main#main#main#main#main#main #faq.cf-faq {
+    min-height: calc(100svh - 104px) !important;
+    padding-top: clamp(36px, 6vh, 72px) !important;
+    padding-bottom: clamp(36px, 6vh, 72px) !important;
+  }
+  #main#main#main#main#main#main #faq .cf-faq__q { padding-top: clamp(10px, 1.6vh, 22px); padding-bottom: clamp(10px, 1.6vh, 22px); font-size: clamp(16px, 1.25vw, 19px); }
+  #main#main#main#main#main#main #faq .cf-faq__title { font-size: clamp(40px, 4.6vw, 64px); }
+}
+@media (min-width: 961px) {
+  /* Features: titel en eerste telefoon samen in beeld */
+  #main#main#main#main#main#main #features .features-intro { padding-top: clamp(28px, 4.5vh, 56px) !important; }
+  #main#main#main#main#main#main #features .feature-row-1 { padding-top: clamp(8px, 2vh, 24px); }
+}
+@media (min-width: 1025px) {
+  #main#main#main#main#main#main #features .features-intro .section-title-lg { margin-bottom: 0; }
+}
+@media (min-width: 1025px) {
+  #main#main#main#main#main#main #features .feature-row-1 { padding-top: 12px !important; margin-top: 0 !important; }
+}
+
+/* ---------- 23. "Sound familiar?": compact, in één oogopslag ---------- */
+@media (min-width: 1025px) {
+  #main#main#main#main#main#main #testimonials.cf-tst {
+    width: min(1400px, calc(100% - 32px)) !important;
+    padding: 40px 48px 44px !important;
+  }
+  /* kop op één rij: titel links, uitleg rechts */
+  #main#main#main#main#main#main #testimonials .cf-tst__head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    column-gap: 48px; align-items: end; margin-bottom: 24px; text-align: left;
+  }
+  #main#main#main#main#main#main #testimonials .cf-tst__head .cf-label { grid-column: 1; grid-row: 1; margin: 0 0 12px; }
+  #main#main#main#main#main#main #testimonials .cf-tst__title { grid-column: 1; grid-row: 2; margin: 0; text-align: left; font-size: clamp(34px, 3.4vw, 52px); }
+  #main#main#main#main#main#main #testimonials .cf-tst__lead { grid-column: 2; grid-row: 2; margin: 0 0 6px; text-align: right; justify-self: end; max-width: 42ch; }
+  /* kaarten lager en strakker */
+  #main#main#main#main#main#main #testimonials .cf-tst__grid { gap: 16px !important; }
+  #main#main#main#main#main#main #testimonials .cf-quote { padding: 20px 22px !important; border-radius: 22px !important; }
+  #main#main#main#main#main#main #testimonials .cf-sit { gap: 14px; }
+  #main#main#main#main#main#main #testimonials .cf-sit h3 { font-size: 17px; margin-bottom: 4px; }
+  #main#main#main#main#main#main #testimonials .cf-sit p { font-size: 14px; line-height: 1.45; }
+  #main#main#main#main#main#main #testimonials .cf-sit__ui { padding: 10px 12px; gap: 5px; font-size: 12.5px; border-radius: 14px; }
+  #main#main#main#main#main#main #testimonials .cf-sit__feed { margin: -10px -12px; padding: 10px 12px; border-radius: 14px; }
+}
+
+/* ---------- 24. Story: kaart krijgt een bordeaux rand zodra de lijn hem bereikt ---------- */
+#main#main#main#main#main#main #story .cf-moment {
+  transition: transform .35s var(--m-ease), box-shadow .45s ease, border-color .45s ease;
+}
+#main#main#main#main#main#main #story .cf-moment.m-reached {
+  border-color: rgba(91, 30, 45, .45);
+  box-shadow: 0 0 0 1px rgba(91, 30, 45, .25), 0 18px 40px -30px rgba(91, 30, 45, .45);
+}
+/* het moment waar je nu bent: iets sterker, met zachte gloed */
+#main#main#main#main#main#main #story .cf-moment.m-current {
+  border-color: #5B1E2D;
+  box-shadow: 0 0 0 1.5px #5B1E2D, 0 0 0 6px rgba(91, 30, 45, .08), 0 26px 50px -28px rgba(91, 30, 45, .55);
+}
+/* Lisbon is al bordeaux: daar een rand eromheen */
+#main#main#main#main#main#main #story .cf-moment--now.m-reached,
+#main#main#main#main#main#main #story .cf-moment--now.m-current {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px #5B1E2D, 0 24px 50px -26px rgba(91, 30, 45, .7);
+}
+
+/* ---------- 25. Laatste ronde: één vaste breedte, strakkere Features, nettere details ---------- */
+/* alle grote kaarten even breed (net als hero, Sound familiar en Pricing) */
+@media (min-width: 1025px) {
+  #main#main#main#main#main#main #features#features#features,
+  #main#main#main#main#main#main #story.cf-story,
+  #main#main#main#main#main#main #faq.cf-faq,
+  #main#main#main#main#main#main #cta.cf-signup {
+    width: min(1400px, calc(100% - 32px)) !important;
+  }
+  html body footer.cf-footer.cf-footer { width: min(1400px, calc(100% - 32px)) !important; }
+  #main#main#main#main#main#main #story .cf-story__card { padding: 64px 72px; }
+  #main#main#main#main#main#main #story .cf-vision { padding-left: 72px; padding-right: 72px; }
+
+  /* Features: minder lege ruimte tussen de telefoons */
+  #main#main#main#main#main#main #features .feature-row { padding-top: 48px !important; padding-bottom: 48px !important; }
+  #main#main#main#main#main#main #features .feature-row-1 { padding-top: 12px !important; }
+  #main#main#main#main#main#main #features .feature-row-4 { padding-bottom: 72px !important; }
+}
+
+/* FAQ: plusjes als kleine glazen knopjes, open vraag in bordeaux */
+#main#main#main#main#main#main #faq .cf-faq__q i {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(30, 42, 68, .08), 0 6px 14px -8px rgba(30, 42, 68, .35);
+  transition: background .3s ease, box-shadow .3s ease, transform .3s var(--m-ease);
+}
+#main#main#main#main#main#main #faq .cf-faq__q:hover i { transform: scale(1.06); }
+#main#main#main#main#main#main #faq .cf-faq__q[aria-expanded="true"] i {
+  background: linear-gradient(180deg, #7C2C3A, #5B1E2D);
+  box-shadow: 0 8px 18px -8px rgba(91, 30, 45, .7);
+}
+#main#main#main#main#main#main #faq .cf-faq__q[aria-expanded="true"] i::before,
+#main#main#main#main#main#main #faq .cf-faq__q[aria-expanded="true"] i::after { background: #F3EFE6; }
+#main#main#main#main#main#main #faq .cf-faq__item { border-bottom-color: rgba(30, 42, 68, .07); }
+#main#main#main#main#main#main #faq .cf-faq__q:hover { color: var(--m-burgundy); }
+
+/* hero: de "coming soon"-knoppen iets lichter en moderner */
+#main#main#main#main#main#main .cf-hero .cf-store {
+  background: linear-gradient(180deg, #2A3756, #1E2A44);
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 10px 24px -14px rgba(30, 42, 68, .7);
+  border-radius: 14px;
+}
+
+/* mobiel: "What we believe" als 2×2 raster in plaats van vier lange kaarten */
+@media (max-width: 768px) {
+  #main#main#main#main#main#main #story .cf-beliefs__grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  #main#main#main#main#main#main #story .cf-belief { padding: 16px !important; border-radius: 20px !important; }
+  #main#main#main#main#main#main #story .cf-belief h4 { font-size: 15px !important; margin-bottom: 6px !important; }
+  #main#main#main#main#main#main #story .cf-belief p { font-size: 13px !important; line-height: 1.45 !important; }
+  #main#main#main#main#main#main #story .cf-belief__icon { width: 34px; height: 34px; margin-bottom: 10px; }
+}
