@@ -8,6 +8,7 @@
 // 6. Pricing: past in één scherm.
 // 7. Menuknoppen: elke sectie landt direct onder de header.
 // 8. "Sound familiar?" past in één scherm.
+// 9. Menuknop Features: de eerste telefoon staat helemaal in beeld.
 //    De teksten zelf veranderen nooit.
 (function () {
   var root = document.documentElement;
@@ -217,7 +218,18 @@
     e.preventDefault();
     e.stopImmediatePropagation();
     if (sec.id === 'cf-pricing') fitPricing();
-    window.scrollTo({ top: Math.max(0, pageTopOf(sec) - NAV_GAP), behavior: reduce ? 'auto' : 'smooth' });
+    var y = pageTopOf(sec) - NAV_GAP;
+    // Features: zo scrollen dat de eerste telefoon helemaal in beeld staat (titel erboven zolang er ruimte is)
+    if (sec.id === 'features') {
+      var dev = sec.querySelector('.feature-row-1 .feature-device');
+      if (dev) {
+        var dTop = pageTopOf(dev);
+        var dH = dev.offsetHeight;
+        var fitsWithTitle = (dTop - y) + dH <= window.innerHeight - 16;
+        if (!fitsWithTitle) y = dTop - NAV_GAP - 16; // telefoon direct onder de header, titel net erboven
+      }
+    }
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
     if (history.replaceState) history.replaceState(null, '', '#' + m[1]);
   }, true);
 
@@ -241,4 +253,5 @@
     window.addEventListener('load', fitTst);
     setTimeout(fitTst, 1000);
   }
+
 })();

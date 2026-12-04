@@ -1236,3 +1236,22 @@ html.m-js .m-reveal.m-in { opacity: 1; transform: none; filter: none; }
     transform: translateY(140%); opacity: 0; pointer-events: none;
   }
 }
+
+/* ---------- 27. Features: telefoons nooit hoger dan het scherm (min. 220 px, max. 280 px breed) ---------- */
+@media (min-width: 1025px) {
+  #main#main#main#main#main#main #features .feature-device:has(.fp-screen),
+  #main#main#main#main#main#main #features .feature-device.is-ph {
+    width: clamp(200px, calc((100svh - 230px) / 2.167), 280px);
+  }
+  /* compacte kop, zodat titel + eerste telefoon + tekst samen in beeld passen */
+  #main#main#main#main#main#main #features .features-intro { padding-top: clamp(20px, 3vh, 36px) !important; }
+  #main#main#main#main#main#main #features .features-intro .cf-label { margin-bottom: 10px; }
+  #main#main#main#main#main#main #features .features-intro .section-title-lg {
+    font-size: clamp(36px, 3.8vw, 56px); margin-bottom: 0 !important; white-space: nowrap;
+  }
+  #main#main#main#main#main#main #features .feature-row-1 { padding-top: 12px !important; }
+  #main#main#main#main#main#main #features .features-intro { margin-top: 0 !important; }
+  #main#main#main#main#main#main #features .feature-row-1 .feature-visual { align-self: start; }
+  #main#main#main#main#main#main #features .feature-row-1 .mockup-wrapper { margin-top: 0 !important; padding-top: 0 !important; }
+  #main#main#main#main#main#main #features .feature-row-1 .feature-device { margin-top: 0 !important; }
+}
