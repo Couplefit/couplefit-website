@@ -1261,3 +1261,29 @@ html.m-js .m-reveal.m-in { opacity: 1; transform: none; filter: none; }
   #main#main#main#main#main#main #testimonials .cf-tst__head { grid-template-columns: minmax(0, 1fr) auto; }
   #main#main#main#main#main#main #testimonials .cf-tst__lead { max-width: none; white-space: nowrap; }
 }
+
+/* ---------- 28. Hero: altijd in één scherm op laptop/desktop ---------- */
+@media (min-width: 901px) {
+  #main#main#main#main#main#main section.cf-hero.cf-hero {
+    top: 0 !important;
+    min-height: 0 !important;
+    height: calc(100svh - 112px);
+    max-height: 860px;
+    padding-top: clamp(24px, 5vh, 64px) !important;
+    padding-bottom: clamp(24px, 5vh, 64px) !important;
+  }
+  #main#main#main#main#main#main .cf-hero .cf-hero__title { font-size: clamp(40px, min(5.4vw, 9.5vh), 76px); }
+  #main#main#main#main#main#main .cf-hero .cf-hero__lead { margin-bottom: clamp(18px, 3.5vh, 36px); }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  #main#main#main#main#main#main .cf-hero .cf-phone { zoom: .62; }
+}
+
+/* ---------- 29. Aanmelden: gebruikt de volle breedte van de kaart ---------- */
+@media (min-width: 1025px) {
+  #main#main#main#main#main#main #cta .cf-signup__inner { max-width: 1160px !important; }
+}
+@media (min-width: 1025px) {
+  #main#main#main#main#main#main #cta .cf-join,
+  #main#main#main#main#main#main #cta .cf-trust { max-width: 1160px; margin-left: auto; margin-right: auto; }
+}

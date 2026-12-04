@@ -240,7 +240,7 @@
     if (!tst || !tstGrid) return;
     tstGrid.style.zoom = '';
     if (window.innerWidth <= 1024) return;
-    var avail = window.innerHeight - NAV_GAP - 12;
+    var avail = window.innerHeight - NAV_GAP - 24;
     var over = tst.getBoundingClientRect().height - avail;
     if (over <= 0) return;
     var gh = tstGrid.getBoundingClientRect().height;
