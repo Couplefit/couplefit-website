@@ -664,15 +664,17 @@ html.m-js .m-reveal.m-in { opacity: 1; transform: none; filter: none; }
 }
 @keyframes m-flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
-/* voortgang: lijn die rond de header meeloopt (modern.js tekent een <svg class="m-hprog">) */
+/* voortgang: rechte lijn onderin de header (modern.js tekent een <svg class="m-hprog">) */
 html body .site-header .m-hprog {
   position: absolute; inset: 0; width: 100%; height: 100%;
   pointer-events: none; overflow: visible; z-index: 3;
   opacity: 0; transition: opacity .4s ease;
 }
 html body .site-header .m-hprog.m-hprog--on { opacity: 1; }
-html body .site-header .m-hprog path {
-  fill: none; stroke: url(#m-hprog-g); stroke-width: 2.5; stroke-linecap: round;
+html body .site-header .m-hprog path { fill: none; stroke-linecap: round; }
+html body .site-header .m-hprog .m-hprog__track { stroke: rgba(30, 42, 68, .07); stroke-width: 2.5; }
+html body .site-header .m-hprog .m-hprog__bar {
+  stroke: url(#m-hprog-g); stroke-width: 2.5;
   stroke-dasharray: 1; stroke-dashoffset: 1;
   filter: drop-shadow(0 0 4px rgba(124, 44, 58, .45));
 }
@@ -1335,3 +1337,57 @@ html body .site-header .m-hprog path {
   #main#main#main#main#main#main #cf-pricing .cf-plan__cta { min-height: 40px; padding-top: 9px; padding-bottom: 9px; }
   #main#main#main#main#main#main #cf-pricing .cf-price__fine { margin-top: 8px; font-size: 12px; line-height: 1.4; }
 }
+
+/* ---------- 31. Meer beweging in hero, bordeaux blok en aanmelden ---------- */
+.m-blobs--lively .m-blob { opacity: 1; animation-name: m-drift-strong; animation-duration: 14s; }
+.m-blobs--lively .m-blob:nth-child(2) { animation-duration: 17s; animation-delay: -5s; }
+.m-blobs--lively .m-blob:nth-child(3) { animation-duration: 20s; animation-delay: -9s; }
+.m-blobs--lively .m-blob:nth-child(4) { animation-duration: 23s; animation-delay: -3s; }
+@keyframes m-drift-strong {
+  0%   { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(-28%, 18%) scale(1.25); }
+  50%  { transform: translate(18%, 26%) scale(.85); }
+  75%  { transform: translate(24%, -20%) scale(1.15); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+/* hero en aanmelden: kleuren iets voller zodat je de beweging ziet */
+#main#main#main#main#main#main #home .m-blobs--lively .m-blob:nth-child(1),
+#main#main#main#main#main#main #cta .m-blobs--lively .m-blob:nth-child(1) { background: radial-gradient(closest-side, rgba(183, 198, 214, .95), transparent); }
+#main#main#main#main#main#main #home .m-blobs--lively .m-blob:nth-child(2),
+#main#main#main#main#main#main #cta .m-blobs--lively .m-blob:nth-child(2) { background: radial-gradient(closest-side, rgba(124, 44, 58, .30), transparent); }
+@media (prefers-reduced-motion: reduce) { .m-blobs--lively .m-blob { animation: none !important; } }
+
+/* ---------- 32. Hero: kleurwolken draaien rond de telefoon; aanmelden nog levendiger ---------- */
+.m-blobs--orbit .m-blob {
+  left: var(--ox, 70%); top: var(--oy, 50%);
+  width: 38%; margin: -19% 0 0 -19%;
+  opacity: 1;
+  animation: m-orbit 14s linear infinite;
+}
+.m-blobs--orbit .m-blob:nth-child(1) { background: radial-gradient(closest-side, rgba(183, 198, 214, .95), transparent) !important; --orb: 38%; }
+.m-blobs--orbit .m-blob:nth-child(2) { background: radial-gradient(closest-side, rgba(124, 44, 58, .34), transparent) !important; --orb: 46%; animation-duration: 18s; animation-direction: reverse; animation-delay: -6s; width: 32%; margin: -16% 0 0 -16%; }
+.m-blobs--orbit .m-blob:nth-child(3) { background: radial-gradient(closest-side, rgba(230, 236, 242, 1), transparent) !important; --orb: 30%; animation-duration: 11s; animation-delay: -4s; width: 28%; margin: -14% 0 0 -14%; }
+/* de vierde blijft links achter de tekst langzaam zweven */
+.m-blobs--orbit .m-blob:nth-child(4) {
+  left: 6%; top: 60%; margin: 0; width: 36%;
+  background: radial-gradient(closest-side, rgba(239, 234, 224, 1), transparent) !important;
+  animation: m-drift-strong 20s ease-in-out infinite;
+}
+@keyframes m-orbit {
+  from { transform: rotate(0deg) translateX(var(--orb, 38%)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--orb, 38%)) rotate(-360deg); }
+}
+/* aanmelden: sneller en verder bewegend */
+.m-blobs--extra .m-blob { animation-name: m-drift-xl; animation-duration: 11s; }
+.m-blobs--extra .m-blob:nth-child(2) { animation-duration: 13s; }
+.m-blobs--extra .m-blob:nth-child(3) { animation-duration: 15s; }
+.m-blobs--extra .m-blob:nth-child(4) { animation-duration: 17s; }
+@keyframes m-drift-xl {
+  0%   { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(-38%, 26%) scale(1.3); }
+  50%  { transform: translate(26%, 34%) scale(.8); }
+  75%  { transform: translate(34%, -28%) scale(1.2); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+#main#main#main#main#main#main #cta .m-blobs--extra .m-blob:nth-child(3) { background: radial-gradient(closest-side, rgba(124, 44, 58, .18), transparent); }
+@media (prefers-reduced-motion: reduce) { .m-blobs--orbit .m-blob, .m-blobs--extra .m-blob { animation: none !important; } }
