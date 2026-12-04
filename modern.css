@@ -1229,3 +1229,10 @@ html.m-js .m-reveal.m-in { opacity: 1; transform: none; filter: none; }
   #main#main#main#main#main#main #story .cf-belief p { font-size: 13px !important; line-height: 1.45 !important; }
   #main#main#main#main#main#main #story .cf-belief__icon { width: 34px; height: 34px; margin-bottom: 10px; }
 }
+
+/* ---------- 26. Telefoon: "Join the waitlist"-balk niet over de hero ---------- */
+@media (max-width: 760px) {
+  html.m-hero-visible body .cf-stickybar.cf-stickybar.is-on {
+    transform: translateY(140%); opacity: 0; pointer-events: none;
+  }
+}

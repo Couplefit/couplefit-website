@@ -79,6 +79,8 @@
   function onScroll() {
     var past = hero ? hero.getBoundingClientRect().bottom < 80 : window.scrollY > 400;
     root.classList.toggle('m-past-hero', past);
+    // telefoon: de "Join the waitlist"-balk pas tonen als je voorbij de knoppen in de hero bent
+    root.classList.toggle('m-hero-visible', !!hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.35);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
