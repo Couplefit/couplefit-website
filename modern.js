@@ -223,11 +223,20 @@
     if (!price || !priceFit) return;
     priceFit.style.zoom = '';
     if (window.innerWidth <= 960) return;
-    var avail = window.innerHeight - headerBottom() - 24;
+    var avail = window.innerHeight - 80 - 16; // header (gescrold) + lucht
     var fitH = priceFit.getBoundingClientRect().height;
     var extra = price.getBoundingClientRect().height - fitH;
-    var z = Math.max(0.7, Math.min(1, (avail - extra) / fitH));
+    var minZ = window.innerHeight < 780 ? 0.64 : 0.7;
+    var z = Math.max(minZ, Math.min(1, (avail - extra) / fitH));
     if (z < 0.999) priceFit.style.zoom = z.toFixed(3);
+    // kleiner maken laat tekst minder afbreken: zo nodig in een paar stapjes weer iets groter
+    for (var k = 0; k < 6 && z < 1; k++) {
+      var nz = Math.min(1, z + 0.03);
+      priceFit.style.zoom = nz.toFixed(3);
+      if (price.getBoundingClientRect().height > avail) { priceFit.style.zoom = z.toFixed(3); break; }
+      z = nz;
+    }
+    if (z >= 0.999) priceFit.style.zoom = '';
   }
   if (price && priceFit) {
     var ft;
