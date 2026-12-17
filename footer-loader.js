@@ -1,5 +1,5 @@
 // Ophogen na elke wijziging in footer.html, zodat browsers de nieuwe versie laden
-var FOOTER_VERSIE = 5;
+var FOOTER_VERSIE = 6;
 fetch('/footer.html?v=' + FOOTER_VERSIE)
   .then(res => res.text())
   .then(html => {
